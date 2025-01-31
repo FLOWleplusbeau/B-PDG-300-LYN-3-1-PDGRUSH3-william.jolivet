@@ -26,7 +26,7 @@ void TimeModule::update()
     auto* timeInfo = localtime(&time);
 
     std::ostringstream oss;
-    oss << std::setfill('0') 
+    oss << std::setfill('0')
         << std::setw(2) << timeInfo->tm_hour << ":"
         << std::setw(2) << timeInfo->tm_min << ":"
         << std::setw(2) << timeInfo->tm_sec;
