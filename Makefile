@@ -7,11 +7,12 @@
 
 TARGET		=	MyGKrellm
 CXX			=	g++
-CXXFLAGS	=	-Wall -Wextra -Werror -std=c++20
+CXXFLAGS	=	-Wall -Wextra -Werror -std=c++20 -Wno-unused-but-set-variable
 LDFLAGS		=	-lncurses
 OBJS		=	${SRCS:.cpp=.o}
 
-SRCS		=	src/main.cpp		src/TimeModule.cpp
+SRCS		=	src/main.cpp		src/TimeModule.cpp		\
+				src/SystemInfoModule.cpp
 
 
 ${TARGET}: ${OBJS}

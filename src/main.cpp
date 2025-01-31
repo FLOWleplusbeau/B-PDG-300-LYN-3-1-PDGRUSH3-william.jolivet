@@ -6,7 +6,10 @@
 */
 
 #include "../include/TimeModule.hpp"
+#include "../include/SystemInfoModule.hpp"
 #include <ncurses.h>
+#include <string>
+#include <sstream>
 
 int main() {
     initscr();
@@ -14,27 +17,39 @@ int main() {
     noecho();
     curs_set(0);
 
-    TimeModule tm;
+    if (has_colors()) {
+        start_color();
+        init_pair(1, COLOR_GREEN, COLOR_BLACK);
+        init_pair(2, COLOR_CYAN, COLOR_BLACK);
+    }
+
+    TimeModule timeModule;
+    SystemInfoModule sysModule;
 
     while (true) {
-        tm.update();
-
+        timeModule.update();
         clear();
-
-        int yMax, xMax;
+        int xMax, yMax;
         getmaxyx(stdscr, yMax, xMax);
-
-        std::string time = tm.getCurrentTime();
-        int yPos = yMax / 2;
-        int xPos = (xMax - time.length()) / 2;
-
-
-        mvprintw(yPos, xPos, "%s", time.c_str());
+        std::string time = timeModule.getRawData();
+        int timeXPos = (xMax - time.length()) / 2;
+        attron(COLOR_PAIR(1));
+        mvprintw(1, timeXPos, "%s", time.c_str());
+        attroff(COLOR_PAIR(1));
+        attron(COLOR_PAIR(2));
+        std::string sysInfo = sysModule.getRawData();
+        std::istringstream iss(sysInfo);
+        std::string line;
+        int y = 3;
+        while (std::getline(iss, line)) {
+            mvprintw(y++, 2, "%s", line.c_str());
+        }
+        attroff(COLOR_PAIR(2));
 
         refresh();
-
         napms(1000);
     }
+
     endwin();
-    return (0);
+    return 0;
 }

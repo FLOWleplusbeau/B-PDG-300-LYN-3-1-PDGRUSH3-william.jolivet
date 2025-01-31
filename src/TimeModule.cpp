@@ -34,7 +34,7 @@ void TimeModule::update()
     this->_currentTime = oss.str();
 }
 
-std::string TimeModule::getCurrentTime() const
+std::string TimeModule::getRawData() const
 {
     return (this->_currentTime);
 }

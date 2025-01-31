@@ -14,7 +14,7 @@ class TimeModule : public IMonitorModule {
         TimeModule();
         ~TimeModule();
         void update() override;
-        std::string getCurrentTime() const;
+        std::string getRawData() const override;
 
     protected:
     private:

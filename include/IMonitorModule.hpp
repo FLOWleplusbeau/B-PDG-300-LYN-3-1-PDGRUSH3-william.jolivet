@@ -13,6 +13,7 @@
 class IMonitorModule {
     public:
     virtual void update() = 0;
+    virtual std::string getRawData() const = 0;
     /*
     virtual std::string getTitle() const = 0;
     virtual std::string getRawData() const = 0;
