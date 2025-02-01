@@ -21,9 +21,6 @@ int main(void)
     try {
         Krell::Core core;
 
-        auto network = std::make_shared<Krell::NetworkModule>();
-        core.addModule("network", network);
-
         auto sysInfo = std::make_shared<Krell::SystemInfo>();
         core.addModule("sysinfo", sysInfo);
 
@@ -42,8 +39,10 @@ int main(void)
         auto battery = std::make_shared<Krell::BatteryModule>();
         core.addModule("battery", battery);
 
+        auto networkModule = std::make_shared<Krell::NetworkModule>();
+        core.addModule("network", networkModule);
+
         auto display = std::make_shared<Krell::NCursesDisplay>();
-        
         
         core.setDisplay(display);
 

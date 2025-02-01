@@ -54,8 +54,14 @@ namespace Krell {
             if (ifa_curr->ifa_addr != nullptr && ifa_curr->ifa_addr->sa_family == AF_INET) {
                 ifa_addr = (struct sockaddr_in *) ifa_curr->ifa_addr;
                 inet_ntop(AF_INET, &ifa_addr->sin_addr, addr, sizeof(addr));
-                this->_ipAddress = addr;
-                break;
+                std::string ipAddress = addr;
+
+                if (ipAddress.substr(0, 3) == "10." ||
+                    ipAddress.substr(0, 8) == "192.168." ||
+                    (ipAddress.substr(0, 7) == "172." && std::stoi(ipAddress.substr(7, 2)) >= 16 && std::stoi(ipAddress.substr(7, 2)) <= 31)) {
+                    this->_ipAddress = ipAddress;
+                    break;
+                }
             }
         }
         freeifaddrs(ifa);
