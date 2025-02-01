@@ -69,6 +69,7 @@ cmake_install.cmake
 *.gcno
 vgcore.*
 testbin
+MyGKrellm
 
 *.pdf
 *.log
