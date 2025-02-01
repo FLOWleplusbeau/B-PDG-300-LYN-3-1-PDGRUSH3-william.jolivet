@@ -57,7 +57,7 @@ namespace Krell {
     {
         std::vector<std::string> data;
         data.push_back("Global Temperature: " + std::to_string(this->_temp) + "°C");
-        data.push_back("CPU Temperature: " + std::to_string(this->_cpuTemp));
+        data.push_back("CPU Temperature: " + std::to_string(this->_cpuTemp) + "°C");
         return data;
     }
 }
