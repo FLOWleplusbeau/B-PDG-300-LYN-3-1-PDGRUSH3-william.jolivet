@@ -6,9 +6,6 @@
 */
 
 
-#include "../../include/displays/ncurses/ColorManager.hpp"
-#include "../../include/displays/ncurses/WindowManager.hpp"
-#include "../../include/displays/NCursesDisplay.hpp"
 #include "../../include/modules/RAMModule.hpp"
 #include "IModule.hpp"
 #include "displays/ncurses/AxisGraph.hpp"

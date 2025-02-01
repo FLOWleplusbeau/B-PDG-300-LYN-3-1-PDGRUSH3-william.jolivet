@@ -11,7 +11,7 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 
 SRC_DIR = src
 OBJ_DIR = obj
-LIBS = -lncurses -lpanel
+LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -29,6 +29,9 @@ SRC			=	src/main.cpp 							\
 				src/modules/TemperatureModule.cpp		\
 				src/modules/SoundModule.cpp				\
 				src/displays/NCursesDisplay.cpp			\
+				src/displays/SFMLDisplay.cpp			\
+				src/displays/Chart.cpp					\
+				src/displays/ncurses/ChartDrawer.cpp	\
 				src/displays/ncurses/ColorManager.cpp	\
 				src/displays/ncurses/WindowManager.cpp	\
 				src/utils/CPUUtils.cpp					\
