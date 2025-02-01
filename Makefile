@@ -15,7 +15,7 @@ LIBS = -lncurses -lpanel
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
-	LIBS += -framework IOKit -framework CoreFoundation
+	LIBS += -framework CoreFoundation -framework IOKit
 endif
 
 SRC			=	src/main.cpp 					\
@@ -35,8 +35,6 @@ SRC			=	src/main.cpp 					\
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp)
-
-LIBS = -lncurses -lpanel
 
 $(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/utils)
 
