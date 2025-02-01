@@ -6,6 +6,7 @@
 */
 
 #include "../../include/displays/NCursesDisplay.hpp"
+#include <algorithm>
 #include <cstring>
 
 namespace Krell {
