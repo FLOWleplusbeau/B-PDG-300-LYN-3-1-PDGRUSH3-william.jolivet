@@ -134,6 +134,13 @@ namespace Krell {
         }
         wattroff(w, COLOR_PAIR(NORMAL_PAIR));
 
+        this->drawCharts(module, w, y);
+
+        wnoutrefresh(w);
+    }
+
+    void NCursesDisplay::drawCharts(const std::shared_ptr<IModule>& module, WINDOW *&w, int &y)
+    {
         // Draw charts
         const int CHART_HEIGHT = 10; // Fixed height for charts
         const int CHART_WIDTH = 50;  // Fixed width for charts
@@ -181,8 +188,6 @@ namespace Krell {
 
             y += CHART_HEIGHT + 1; // Move to next chart position
         }
-
-        wnoutrefresh(w);
     }
 
     void NCursesDisplay::handleEvents()
