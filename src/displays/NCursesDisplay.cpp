@@ -111,11 +111,9 @@ namespace Krell {
             mvwprintw(w, y++, 2, "%s", data.c_str());
         }
         wattroff(w, COLOR_PAIR(ColorManager::NORMAL_PAIR));
-
-        if (y < win->height - 1) {
-            ChartDrawer::drawCharts(w, module, y);
+        for (const auto& graph : module->getGraphics()) {
+            graph->draw(w, y);
         }
-        wnoutrefresh(w);
     }
 
 
