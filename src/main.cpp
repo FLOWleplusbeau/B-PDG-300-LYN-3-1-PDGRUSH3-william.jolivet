@@ -13,7 +13,6 @@
 #include "../include/modules/NetworkModule.hpp"
 #include "../include/modules/SoundModule.hpp"
 #include "../include/modules/TemperatureModule.hpp"
-#include "../include/modules/DiskUsageModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
 #include "../include/modules/BatteryModule.hpp"
 
@@ -52,7 +51,7 @@ int main(void)
         // core.addModule("temperature", temperatureModule);
 
         auto display = std::make_shared<Krell::NCursesDisplay>();
-        
+
         core.setDisplay(display);
 
         core.init();
