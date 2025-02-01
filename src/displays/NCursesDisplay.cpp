@@ -13,7 +13,10 @@
 namespace Krell {
     NCursesDisplay::NCursesDisplay()
         : _initialized(false), _maxY(0), _maxX(0),
-          _windowManager(std::make_unique<WindowManager>()) {}
+        _windowManager(std::make_unique<WindowManager>()),
+        _menuWin(nullptr), _currentSelection(0) {
+        this->_selectedModules.resize(7, true);
+    }
 
     NCursesDisplay::~NCursesDisplay() {
         cleanup();
@@ -32,6 +35,7 @@ namespace Krell {
         getmaxyx(stdscr, this->_maxY, this->_maxX);
         ColorManager::initialize();
 
+        this->_menuWin = newwin(this->_maxY, 40, 0, this->_maxX - 40);
         this->_initialized = true;
         refresh();
         timeout(0);
@@ -40,6 +44,7 @@ namespace Krell {
     void NCursesDisplay::cleanup() {
         if (!this->_initialized) return;
         this->_windowManager->clear();
+        delwin(this->_menuWin);
         endwin();
         this->_initialized = false;
     }
@@ -50,23 +55,27 @@ namespace Krell {
     }
 
     void NCursesDisplay::draw(const std::vector<std::shared_ptr<IModule>>& modules) {
-        clear();
+        // clear();
+
         int currentY = 0;
+        for (size_t i = 0; i < modules.size(); ++i) {
+            if (_selectedModules[i]) {
+                auto moduleName = modules[i]->getName();
+                int height = calculateModuleHeight(modules[i]);
 
-        for (const auto& module : modules) {
-            auto moduleName = module->getName();
-            int height = calculateModuleHeight(module);
+                auto* win = this->_windowManager->getWindow(moduleName);
+                if (!win) {
+                    this->_windowManager->createWindow(moduleName, currentY, height, this->_maxX - 40);
+                    win = this->_windowManager->getWindow(moduleName);
+                }
 
-            auto* win = this->_windowManager->getWindow(moduleName);
-            if (!win) {
-                this->_windowManager->createWindow(moduleName, currentY, height, this->_maxX);
-                win = this->_windowManager->getWindow(moduleName);
+                this->_windowManager->updateWindow(moduleName, currentY);
+                drawModule(modules[i], win);
+                currentY += height;
             }
-
-            this->_windowManager->updateWindow(moduleName, currentY);
-            drawModule(module, win);
-            currentY += height;
         }
+
+        drawMenu(modules);
     }
 
     void NCursesDisplay::drawModule(const std::shared_ptr<IModule>& module, WindowManager::ModuleWindow* win) {
@@ -94,11 +103,38 @@ namespace Krell {
         wnoutrefresh(w);
     }
 
+    void NCursesDisplay::drawMenu(const std::vector<std::shared_ptr<IModule>>& modules) {
+        wclear(this->_menuWin);
+        box(this->_menuWin, 0, 0);
+
+        for (int i = 0; i < static_cast<int>(modules.size()); ++i) {
+            if (i == _currentSelection) {
+                wattron(this->_menuWin, A_REVERSE);
+            }
+            mvwprintw(this->_menuWin, i + 1, 1, "[%c] %s", _selectedModules[i] ? 'X' : 'O', modules[i]->getName().c_str());
+            if (i == _currentSelection) {
+                wattroff(this->_menuWin, A_REVERSE);
+            }
+        }
+
+        wnoutrefresh(this->_menuWin);
+    }
+
     void NCursesDisplay::handleEvents() {
         int ch = getch();
-        if (ch == 'q') {
-            cleanup();
-            exit(0);
+        switch (ch) {
+            case 'q':
+                cleanup();
+                exit(0);
+            case KEY_UP:
+                _currentSelection = (_currentSelection - 1 + _selectedModules.size()) % _selectedModules.size();
+                break;
+            case KEY_DOWN:
+                _currentSelection = (_currentSelection + 1) % _selectedModules.size();
+                break;
+            case '\n':
+                _selectedModules[_currentSelection] = !_selectedModules[_currentSelection];
+                break;
         }
     }
 

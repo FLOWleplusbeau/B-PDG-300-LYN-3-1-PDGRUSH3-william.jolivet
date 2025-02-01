@@ -30,9 +30,13 @@ namespace Krell {
             int _maxY;
             int _maxX;
             std::unique_ptr<WindowManager> _windowManager;
+            WINDOW* _menuWin;
+            std::vector<bool> _selectedModules;
+            int _currentSelection;
 
             int calculateModuleHeight(const std::shared_ptr<IModule>& module);
             void drawModule(const std::shared_ptr<IModule>& module, WindowManager::ModuleWindow* win);
+            void drawMenu(const std::vector<std::shared_ptr<IModule>>& modules);
     };
 }
 

@@ -28,7 +28,7 @@ namespace Krell {
     void Core::run()
     {
         this->_running = true;
-        const int REFRESH_RATE = 1000;
+        const int REFRESH_RATE = 100;
 
         while (this->_running) {
             auto start = std::chrono::steady_clock::now();
