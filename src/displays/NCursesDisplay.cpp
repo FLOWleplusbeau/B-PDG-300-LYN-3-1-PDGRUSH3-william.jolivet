@@ -57,7 +57,6 @@ namespace Krell {
     }
 
     void NCursesDisplay::draw(const std::vector<std::shared_ptr<IModule>>& modules) {
-        // clear();
         int currentY = 0;
         std::vector<std::string> activeModuleNames;
         for (size_t i = 0; i < modules.size(); ++i) {
