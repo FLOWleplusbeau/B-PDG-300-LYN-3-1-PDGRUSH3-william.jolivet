@@ -9,21 +9,39 @@
 #include <iostream>
 #include <fstream>
 
+#ifdef __APPLE__
+#include <CoreFoundation/CoreFoundation.h>
+#include <IOKit/IOKitLib.h>
+#include <IOKit/ps/IOPowerSources.h>
+#include <IOKit/ps/IOPSKeys.h>
+#endif
+
 Krell::BatteryModule::BatteryModule() : AModule("Battery")
 {
     #ifdef __linux__
-    _basepath = "/sys/class/power_supply/BAT0/";
-    std::ifstream battery_check(_basepath + "capacity");
-    _hadbattery = battery_check.good();
+    const std::vector<std::string> possiblePaths = {
+        "/sys/class/power_supply/BAT0/",
+        "/sys/class/power_supply/BAT1/",
+        "/sys/class/power_supply/battery/"
+    };
+    for (const auto& path : possiblePaths) {
+        std::ifstream test(path + "status");
+        if (test.good()) {
+            _basepath = path;
+            break;
+        }
+    }
+    if (_basepath.empty()) {
+        _hadbattery = false;
+        return;
+    }
     #elif defined(__APPLE__)
-    _basepath = "";
-    _hadbattery = false; // À implémenter avec IOKit
-    #elif defined(WIN32)
-    _basepath = "";
-    _hadbattery = false; // À implémenter avec l'API Windows
-    #else
-    _basepath = "";
-    _hadbattery = false;
+    CFTypeRef powerInfo = IOPSCopyPowerSourcesInfo();
+    CFArrayRef powerSourcesList = IOPSCopyPowerSourcesList(powerInfo);
+    _hadbattery = powerSourcesList && CFArrayGetCount(powerSourcesList) > 0;
+
+    if (powerInfo) CFRelease(powerInfo);
+    if (powerSourcesList) CFRelease(powerSourcesList);
     #endif
     _capacity = 0;
     _current = 0.0;
@@ -85,12 +103,33 @@ int Krell::BatteryModule::getCapacity()
 {
     #ifdef __linux__
     _capacity = readIntFromFile("capacity");
+    if (_capacity == 0) {
+        int charge_full = readIntFromFile("charge_full");
+        int charge_now = readIntFromFile("charge_now");
+        if (charge_full > 0) {
+            _capacity = (charge_now * 100) / charge_full;
+        }
+    }
     #elif defined(__APPLE__)
-    _capacity = 0;
-    #elif defined(WIN32)
-    _capacity = 0;
-    #else
-    _capacity = 0;
+    CFTypeRef powerInfo = IOPSCopyPowerSourcesInfo();
+    CFArrayRef powerSourcesList = IOPSCopyPowerSourcesList(powerInfo);
+
+    if (!powerSourcesList || CFArrayGetCount(powerSourcesList) == 0) {
+        if (powerInfo) CFRelease(powerInfo);
+        if (powerSourcesList) CFRelease(powerSourcesList);
+        return (0);
+    }
+    CFDictionaryRef powerSource = IOPSGetPowerSourceDescription(powerInfo, CFArrayGetValueAtIndex(powerSourcesList, 0));
+    if (powerSource) {
+        CFNumberRef capacityRef = (CFNumberRef)CFDictionaryGetValue(powerSource, CFSTR(kIOPSCurrentCapacityKey));
+        if (capacityRef) {
+            CFNumberGetValue(capacityRef, kCFNumberIntType, &_capacity);
+        }
+    }
+    if (powerInfo)
+        CFRelease(powerInfo);
+    if (powerSourcesList)
+        CFRelease(powerSourcesList);
     #endif
     return (_capacity);
 }
@@ -100,11 +139,29 @@ std::string Krell::BatteryModule::getStatus()
     #ifdef __linux__
     _status = readStringFromFile("status");
     #elif defined(__APPLE__)
-    _status = 0;
-    #elif defined(WIN32)
-    _status = 0;
-    #else
-    _status = 0;
+       CFTypeRef powerInfo = IOPSCopyPowerSourcesInfo();
+    CFArrayRef powerSourcesList = IOPSCopyPowerSourcesList(powerInfo);
+
+    if (!powerSourcesList || CFArrayGetCount(powerSourcesList) == 0) {
+        if (powerInfo) CFRelease(powerInfo);
+        if (powerSourcesList) CFRelease(powerSourcesList);
+        return (0);
+    }
+    CFDictionaryRef powerSource = IOPSGetPowerSourceDescription(powerInfo, CFArrayGetValueAtIndex(powerSourcesList, 0));
+    if (powerSource) {
+        CFStringRef powerState = (CFStringRef)CFDictionaryGetValue(powerSource, CFSTR(kIOPSPowerSourceStateKey));
+        if (powerState) {
+            if (CFEqual(powerState, CFSTR(kIOPSACPowerValue))) {
+                _status = "Charging";
+            } else if (CFEqual(powerState, CFSTR(kIOPSBatteryPowerValue))) {
+                _status = "Discharging";
+            }
+        }
+    }
+    if (powerInfo)
+        CFRelease(powerInfo);
+    if (powerSourcesList)
+        CFRelease(powerSourcesList);
     #endif
     return (_status);
 }
@@ -112,13 +169,11 @@ std::string Krell::BatteryModule::getStatus()
 double  Krell::BatteryModule::getCurrent()
 {
     #ifdef __linux__
-    _current = readIntFromFile("current_now") / 1000000.0; // En Ampere.
-    #elif defined(__APPLE__)
-    _current = 0;
-    #elif defined(WIN32)
-    _current = 0;
-    #else
-    _current = 0;
+    int current = readIntFromFile("current_now");
+    if (current == 0) {
+        current = readIntFromFile("power_now");
+    }
+    _current = current / 1000000.0;
     #endif
     return (_current);
 }
@@ -126,13 +181,11 @@ double  Krell::BatteryModule::getCurrent()
 double  Krell::BatteryModule::getVoltage()
 {
     #ifdef __linux__
-    _voltage = readIntFromFile("voltage_now") / 1000000.0; // En Volt
-     #elif defined(__APPLE__)
-    _voltage = 0;
-    #elif defined(WIN32)
-    _voltage = 0;
-    #else
-    _voltage = 0;
+    int voltage = readIntFromFile("voltage_now");
+    if (voltage == 0) {
+        voltage = readIntFromFile("voltage");
+    }
+    _voltage = voltage / 1000000.0;
     #endif
     return (_voltage);
 }
