@@ -69,9 +69,12 @@ cmake_install.cmake
 *.gcno
 vgcore.*
 testbin
+MyGKrellm
 
 *.pdf
 *.log
 *.txt
 
 .DS_Store
+
+MyGKrellm

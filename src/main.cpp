@@ -5,51 +5,35 @@
 ** main
 */
 
-#include "../include/TimeModule.hpp"
-#include "../include/SystemInfoModule.hpp"
-#include <ncurses.h>
-#include <string>
-#include <sstream>
+#include "Core.hpp"
+#include "modules/SystemInfo.hpp"
+#include "modules/DateTimeModule.hpp"
+#include "displays/DisplayManager.hpp"
+#include "displays/NCursesDisplay.hpp"
+#include <iostream>
+#include <stdexcept>
 
-int main() {
-    initscr();
-    cbreak();
-    noecho();
-    curs_set(0);
+int main(void)
+{
+    try {
+        Krell::Core core;
+        
+        auto sysInfo = std::make_shared<Krell::SystemInfo>();
+        core.addModule("sysinfo", sysInfo);
 
-    if (has_colors()) {
-        start_color();
-        init_pair(1, COLOR_GREEN, COLOR_BLACK);
-        init_pair(2, COLOR_CYAN, COLOR_BLACK);
+        auto dateTimeModule = std::make_shared<Krell::DateTimeModule>();
+        dateTimeModule->setTimeFormat(Krell::DateTimeModule::TimeFormat::H24);
+        dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
+        core.addModule("datetime", dateTimeModule);
+
+        auto display = std::make_shared<Krell::NCursesDisplay>();
+        core.setDisplay(display);
+
+        core.init();
+        core.run();
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+        return 1;
     }
-
-    TimeModule timeModule;
-    SystemInfoModule sysModule;
-
-    while (true) {
-        timeModule.update();
-        clear();
-        int xMax, yMax;
-        getmaxyx(stdscr, yMax, xMax);
-        std::string time = timeModule.getRawData();
-        int timeXPos = (xMax - time.length()) / 2;
-        attron(COLOR_PAIR(1));
-        mvprintw(1, timeXPos, "%s", time.c_str());
-        attroff(COLOR_PAIR(1));
-        attron(COLOR_PAIR(2));
-        std::string sysInfo = sysModule.getRawData();
-        std::istringstream iss(sysInfo);
-        std::string line;
-        int y = 3;
-        while (std::getline(iss, line)) {
-            mvprintw(y++, 2, "%s", line.c_str());
-        }
-        attroff(COLOR_PAIR(2));
-
-        refresh();
-        napms(1000);
-    }
-
-    endwin();
     return 0;
 }

@@ -7,24 +7,43 @@
 
 TARGET		=	MyGKrellm
 CXX			=	g++
-CXXFLAGS	=	-Wall -Wextra -Werror -std=c++20 -Wno-unused-but-set-variable
-LDFLAGS		=	-lncurses
-OBJS		=	${SRCS:.cpp=.o}
+CXXFLAGS    =  -Wall -Wextra -Werror -Wno-unused-but-set-variable -std=c++17 -I./include
+SRC_DIR = src
+OBJ_DIR = obj
 
-SRCS		=	src/main.cpp		src/TimeModule.cpp		\
-				src/SystemInfoModule.cpp
+SRC         =   src/main.cpp \
+                src/Core.cpp \
+                src/modules/AModule.cpp \
+                src/modules/SystemInfo.cpp \
+                src/modules/CPUModule.cpp \
+                src/modules/RAMModule.cpp \
+                src/modules/NetworkModule.cpp \
+                src/modules/DateTimeModule.cpp \
+                src/displays/DisplayManager.cpp \
+                src/displays/NCursesDisplay.cpp
 
+OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
-${TARGET}: ${OBJS}
-	${CXX} ${CXXFLAGS} ${OBJS} -o ${TARGET} ${LDFLAGS}
+DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp)
+
+LIBS = -lncurses -lpanel
+
+$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays)
 
 all: ${TARGET}
 
-clean:
-	@rm -fr ${OBJS}
+$(TARGET): $(OBJ)
+	$(CXX) $(OBJ) -o $(TARGET) $(CXXFLAGS) $(LIBS)
 
-fclean: clean
-	@rm -fr ${TARGET}
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(DEPS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	@rm -rf $(OBJ_DIR)
+
+fclean:	clean
+	@rm -f $(TARGET)
 
 re: fclean all
 
