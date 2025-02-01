@@ -49,4 +49,19 @@ namespace Krell {
         }
         _windows.clear();
     }
+
+    WindowManager::Iterator WindowManager::begin() {
+        return _windows.begin();
+    }
+    WindowManager::Iterator WindowManager::end() {
+        return _windows.end();
+    }
+
+    WindowManager::ConstIterator WindowManager::begin() const {
+        return _windows.begin();
+    }
+
+    WindowManager::ConstIterator WindowManager::end() const {
+        return _windows.end();
+    }
 }

@@ -35,10 +35,10 @@ namespace Krell {
             using Iterator = std::map<std::string, ModuleWindow>::iterator;
             using ConstIterator = std::map<std::string, ModuleWindow>::const_iterator;
 
-            Iterator begin() { return _windows.begin(); }
-            Iterator end() { return _windows.end(); }
-            ConstIterator begin() const { return _windows.begin(); }
-            ConstIterator end() const { return _windows.end(); }
+            Iterator begin();
+            Iterator end();
+            ConstIterator begin() const;
+            ConstIterator end() const;
 
         private:
             std::map<std::string, ModuleWindow> _windows;
