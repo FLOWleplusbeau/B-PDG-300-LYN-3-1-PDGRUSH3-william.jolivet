@@ -6,15 +6,34 @@
 */
 
 #ifndef CPUMODULE_HPP_
-#define CPUMODULE_HPP_
+    #define CPUMODULE_HPP_
 
-class CPUModule {
-    public:
-        CPUModule();
-        ~CPUModule();
+    #include "../IModule.hpp"
+    #include <vector>
+    #include <string>
+    #include <array>
+    #include <sys/sysctl.h>
 
-    protected:
-    private:
-};
+namespace Krell {
+    class CPUModule : public IModule {
+        public:
+            CPUModule();
+            ~CPUModule() override = default;
+
+            void update() override;
+            std::string getName() const override { return "CPU Module"; }
+            std::vector<std::string> getRawData() const override;
+            bool isEnabled() const override { return _enabled; }
+            void setEnabled(bool state) override { _enabled = state; }
+
+            std::vector<float> getCPUUsage() const;
+
+        private:
+            bool _enabled;
+            std::array<float, 16> _cpuUsageHistory;
+
+            void fetchCPUUsage();
+    };
+}
 
 #endif /* !CPUMODULE_HPP_ */

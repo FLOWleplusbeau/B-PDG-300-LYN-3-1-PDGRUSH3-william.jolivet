@@ -9,6 +9,7 @@
 #include "../include/modules/SystemInfo.hpp"
 #include "../include/modules/DateTimeModule.hpp"
 #include "../include/modules/RAMModule.hpp"
+#include "../include/modules/CPUModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
 #include <iostream>
 
@@ -19,6 +20,9 @@ int main(void)
 
         auto sysInfo = std::make_shared<Krell::SystemInfo>();
         core.addModule("sysinfo", sysInfo);
+
+        auto cpuInfo = std::make_shared<Krell::CPUModule>();
+        core.addModule("cpuinfo", cpuInfo);
 
         auto dateTimeModule = std::make_shared<Krell::DateTimeModule>();
         dateTimeModule->setTimeFormat(Krell::DateTimeModule::TimeFormat::H24);
