@@ -49,4 +49,14 @@ namespace Krell {
         data.push_back("Volume: " + std::to_string(_volume) + "%");
         return data;
     }
+
+    int SoundModule::getVolume() const
+    {
+        return this->_volume;
+    }
+
+    std::string SoundModule::getDevice() const
+    {
+        return this->_device;
+    }
 }
