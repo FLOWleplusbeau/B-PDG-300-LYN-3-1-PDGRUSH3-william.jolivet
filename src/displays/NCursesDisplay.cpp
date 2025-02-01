@@ -44,11 +44,11 @@ namespace Krell {
         // Initialize colors
         initColors();
 
-        // Enable function keys and arrow keys
         keypad(stdscr, TRUE);
 
         this->_initialized = true;
         refresh();
+        timeout(0);
     }
 
     void NCursesDisplay::cleanup()
@@ -139,6 +139,10 @@ namespace Krell {
     void NCursesDisplay::handleEvents()
     {
         int ch = getch();
+        if (ch == ERR) {
+            refresh();
+            return;
+        }
         if (ch == KEY_MOUSE) {
             handleMouseEvent();
         } else {
