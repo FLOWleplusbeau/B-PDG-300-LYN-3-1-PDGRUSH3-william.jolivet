@@ -29,6 +29,7 @@ Krell::BatteryModule::BatteryModule() : AModule("Battery")
     _current = 0.0;
     _voltage = 0.0;
     _status = "Unknown";
+    _hadbattery = true;
 }
 
 Krell::BatteryModule::~BatteryModule() = default;
