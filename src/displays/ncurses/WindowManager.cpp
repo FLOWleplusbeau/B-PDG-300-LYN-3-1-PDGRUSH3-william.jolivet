@@ -1,0 +1,52 @@
+/*
+** EPITECH PROJECT, 2025
+** rush-03
+** File description:
+** WindowManager
+*/
+
+#include "../../../include/displays/ncurses/WindowManager.hpp"
+
+namespace Krell {
+    WindowManager::WindowManager() = default;
+
+    WindowManager::~WindowManager() {
+        clear();
+    }
+
+    void WindowManager::createWindow(const std::string& name, int y, int height, int width) {
+        WINDOW* win = newwin(height, width, y, 0);
+        PANEL* panel = new_panel(win);
+        _windows[name] = {win, panel, y, height};
+    }
+
+    void WindowManager::destroyWindow(const std::string& name) {
+        auto it = _windows.find(name);
+        if (it != _windows.end()) {
+            del_panel(it->second.panel);
+            delwin(it->second.window);
+            _windows.erase(it);
+        }
+    }
+
+    WindowManager::ModuleWindow* WindowManager::getWindow(const std::string& name) {
+        auto it = _windows.find(name);
+        return it != _windows.end() ? &it->second : nullptr;
+    }
+
+    void WindowManager::updateWindow(const std::string& name, int y) {
+        auto it = _windows.find(name);
+        if (it != _windows.end()) {
+            it->second.y = y;
+            move_panel(it->second.panel, y, 0);
+        }
+    }
+
+    void WindowManager::clear() {
+        for (auto& [name, win] : _windows) {
+            del_panel(win.panel);
+            delwin(win.window);
+        }
+        _windows.clear();
+    }
+}

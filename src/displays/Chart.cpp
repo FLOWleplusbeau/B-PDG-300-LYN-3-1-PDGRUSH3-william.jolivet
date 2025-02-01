@@ -5,7 +5,7 @@
 ** Chart
 */
 
-#include "../include/Chart.hpp"
+#include "../include/displays/Chart.hpp"
 
 namespace Krell {
     Chart::Chart(const std::vector<float>& data, const std::string& title)

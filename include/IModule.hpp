@@ -10,7 +10,7 @@
 
     #include <string>
     #include <vector>
-    #include "Chart.hpp"
+    #include "displays/Chart.hpp"
 
 namespace Krell {
     class IModule {
