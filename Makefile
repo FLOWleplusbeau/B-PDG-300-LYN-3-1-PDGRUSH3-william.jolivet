@@ -11,7 +11,7 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 
 SRC_DIR = src
 OBJ_DIR = obj
-LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel -lcriterion
+LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -36,6 +36,9 @@ SRC			=	src/main.cpp 							\
 				src/displays/ncurses/WindowManager.cpp	\
 				src/utils/CPUUtils.cpp					\
 				src/modules/BatteryModule.cpp 			\
+				src/displays/ncurses/AxisGraph.cpp		\
+				src/displays/ncurses/LineGraph.cpp		\
+
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 

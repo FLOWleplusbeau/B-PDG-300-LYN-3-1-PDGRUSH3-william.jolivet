@@ -7,6 +7,7 @@
 
 #include "modules/BatteryModule.hpp"
 #include <iostream>
+#include "displays/ncurses/LineGraph.hpp"
 #include <fstream>
 
 #ifdef __APPLE__
@@ -18,6 +19,8 @@
 
 Krell::BatteryModule::BatteryModule() : AModule("Battery")
 {
+    auto graph = std::make_shared<LineGraph>("Battery level");
+    _graphics.push_back(graph);
     #ifdef __linux__
     const std::vector<std::string> possiblePaths = {
         "/sys/class/power_supply/BAT0/",
@@ -60,6 +63,16 @@ void Krell::BatteryModule::update()
     getStatus();
     getCurrent();
     getVoltage();
+    _batterylvlHistory.push_back(_capacity);
+    if (_batterylvlHistory.size() > 32) {
+        _batterylvlHistory.erase(_batterylvlHistory.begin());
+    }
+    if (!_graphics.empty()) {
+        _graphics[0]->setTitle("Battery level: " + 
+            std::to_string(static_cast<int>(_capacity)) + "%");
+        _graphics[0]->updateData(_batterylvlHistory);
+    }
+
 }
 
 std::vector<std::string> Krell::BatteryModule::getRawData() const
