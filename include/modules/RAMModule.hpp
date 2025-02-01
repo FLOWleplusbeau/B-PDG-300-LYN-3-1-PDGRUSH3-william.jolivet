@@ -9,6 +9,7 @@
     #define RAMMODULE_HPP_
 
 #include "../AModule.hpp"
+#include <cstddef>
 
 namespace Krell {
     class RAMModule: public AModule {
@@ -18,6 +19,11 @@ namespace Krell {
 
             void update() override;
             std::vector<std::string> getRawData() const override;
+
+            size_t getTotal() const;
+            size_t getFree() const;
+            size_t getAvailable() const;
+            size_t getBuffers() const;
         private:
             size_t _total;
             size_t _free;

@@ -56,4 +56,24 @@ namespace Krell {
             "Cached: " + std::to_string(this->_cached)
         };
     }
+
+    size_t RAMModule::getTotal() const
+    {
+        return this->_total;
+    }
+
+    size_t RAMModule::getFree() const
+    {
+        return this->_free;
+    }
+
+    size_t RAMModule::getAvailable() const
+    {
+        return this->_available;
+    }
+
+    size_t RAMModule::getBuffers() const
+    {
+        return this->_buffers;
+    }
 }
