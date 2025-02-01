@@ -6,16 +6,16 @@
 */
 
 #ifndef SFMLDISPLAY_HPP_
-    #define SFMLDISPLAY_HPP_
+#define SFMLDISPLAY_HPP_
 
 #include "../Core.hpp"
 #include "../IDisplay.hpp"
-#include <SFML/Graphics/RenderWindow.hpp>
-#include <SFML/Window/Window.hpp>
+#include <SFML/Graphics.hpp>
 #include <memory>
+#include <vector>
 
 namespace Krell {
-    class SFMLDisplay: public IDisplay {
+    class SFMLDisplay : public IDisplay {
         public:
             SFMLDisplay();
             ~SFMLDisplay() override;
@@ -27,15 +27,39 @@ namespace Krell {
             void handleEvents(Core *core) override;
 
         private:
+            static const int WINDOW_WIDTH = 800;
+            static const int WINDOW_HEIGHT = 600;
+            static const int MODULE_MARGIN = 10;
+            static const int MENU_WIDTH = 200;
+
             bool _initialized;
-            int _maxY;
-            int _maxX;
-            sf::RenderWindow* _window;
+            std::unique_ptr<sf::RenderWindow> _window;
+            sf::Font _font;
             std::vector<bool> _selectedModules;
             int _currentSelection;
 
+            sf::RectangleShape _menuBackground;
+            std::vector<sf::Text> _menuItems;
+            
+            struct ModuleView {
+                sf::RectangleShape background;
+                sf::Text title;
+                std::vector<sf::Text> content;
+                std::vector<sf::RectangleShape> charts;
+            };
+            std::vector<ModuleView> _moduleViews;
+
+            void initializeWindow();
+            void loadResources();
+            void createMenu(const std::vector<std::shared_ptr<IModule>>& modules);
+            void updateModuleViews(const std::vector<std::shared_ptr<IModule>>& modules);
+            void drawMenu();
+            void drawModules();
+            void handleMouseEvents(const sf::Event& event);
+            void handleKeyboardEvents(const sf::Event& event, Core* core);
+            
             int calculateModuleHeight(const std::shared_ptr<IModule>& module);
-            void drawMenu(const std::vector<std::shared_ptr<IModule>>& modules);
+            void updateModuleLayout();
     };
 }
 

@@ -41,14 +41,14 @@ int main(void)
         auto battery = std::make_shared<Krell::BatteryModule>();
         core.addModule("battery", battery);
 
-        auto networkModule = std::make_shared<Krell::NetworkModule>();
-        core.addModule("network", networkModule);
+        // auto networkModule = std::make_shared<Krell::NetworkModule>();
+        // core.addModule("network", networkModule);
 
-        auto soundModule = std::make_shared<Krell::SoundModule>();
-        core.addModule("sound", soundModule);
+        // auto soundModule = std::make_shared<Krell::SoundModule>();
+        // core.addModule("sound", soundModule);
 
-        auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
-        core.addModule("temperature", temperatureModule);
+        // auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
+        // core.addModule("temperature", temperatureModule);
 
         auto display = std::make_shared<Krell::SFMLDisplay>();
         core.setDisplay(display);
