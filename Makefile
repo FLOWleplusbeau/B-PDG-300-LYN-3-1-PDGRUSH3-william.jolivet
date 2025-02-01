@@ -18,23 +18,27 @@ ifeq ($(UNAME_S),Darwin)
     LIBS += -framework IOKit -framework CoreFoundation
 endif
 
-SRC         =   src/main.cpp \
-                src/Core.cpp \
-                src/modules/AModule.cpp \
-                src/modules/SystemInfo.cpp \
-                src/modules/CPUModule.cpp \
-                src/modules/RAMModule.cpp \
-                src/modules/NetworkModule.cpp \
-                src/modules/DateTimeModule.cpp \
+SRC         =   src/main.cpp 					\
+                src/Core.cpp 					\
+                src/modules/AModule.cpp 		\
+                src/modules/SystemInfo.cpp 		\
+                src/modules/CPUModule.cpp 		\
+                src/modules/RAMModule.cpp 		\
+                src/modules/NetworkModule.cpp 	\
+                src/modules/DateTimeModule.cpp 	\
                 src/displays/DisplayManager.cpp \
-                src/displays/NCursesDisplay.cpp \
+                src/displays/NCursesDisplay.cpp	\
+                src/utils/CPUUtils.cpp			\
+                src/Chart.cpp	\			
                 src/modules/BatteryModule.cpp
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp)
 
-$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays)
+LIBS = -lncurses -lpanel
+
+$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/utils)
 
 all: ${TARGET}
 

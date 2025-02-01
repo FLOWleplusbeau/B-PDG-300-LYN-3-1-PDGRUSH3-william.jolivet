@@ -8,13 +8,31 @@
 #ifndef NETWORKMODULE_HPP_
 #define NETWORKMODULE_HPP_
 
-class NetworkModule {
-    public:
-        NetworkModule();
-        ~NetworkModule();
+#include "../AModule.hpp"
+#include <ifaddrs.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <string>
+#include <vector>
+#include <map>
 
-    protected:
-    private:
-};
+namespace Krell {
+    class NetworkModule : public AModule {
+        public:
+            NetworkModule();
+            ~NetworkModule() override;
+
+            void update() override;
+            std::vector<std::string> getRawData() const override;
+
+        protected:
+        private:
+            std::string _ipAddress;
+            std::map<std::string, std::map<std::string, std::string>> _networkStats;
+
+            void updateNetworkInfo();
+            void updateNetworkStats();
+    };
+}
 
 #endif /* !NETWORKMODULE_HPP_ */
