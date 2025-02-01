@@ -12,7 +12,8 @@
 #include <sstream>
 
 namespace Krell {
-    NetworkModule::NetworkModule() : AModule(true, "Network")
+    NetworkModule::NetworkModule()
+        : AModule(true, "Network"), _publicIpAddress("")
     {
         update();
     }
@@ -30,7 +31,8 @@ namespace Krell {
     std::vector<std::string> NetworkModule::getRawData() const
     {
         std::vector<std::string> data;
-        data.push_back("IP Address: " + this->_ipAddress);
+        data.push_back("Public IP Address: " + this->_publicIpAddress);
+        data.push_back("Private IP Address: " + this->_ipAddress);
 
         for (const auto& [interface, stats] : this->_networkStats) {
             data.push_back("Interface: " + interface);
@@ -54,6 +56,8 @@ namespace Krell {
             if (ifa_curr->ifa_addr != nullptr && ifa_curr->ifa_addr->sa_family == AF_INET) {
                 ifa_addr = (struct sockaddr_in *) ifa_curr->ifa_addr;
                 inet_ntop(AF_INET, &ifa_addr->sin_addr, addr, sizeof(addr));
+                if (this->_publicIpAddress == "")
+                    this->_publicIpAddress = addr;
                 std::string ipAddress = addr;
 
                 if (ipAddress.substr(0, 3) == "10." ||

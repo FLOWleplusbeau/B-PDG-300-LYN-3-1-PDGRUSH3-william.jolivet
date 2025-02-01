@@ -28,6 +28,7 @@ namespace Krell {
         protected:
         private:
             std::string _ipAddress;
+            std::string _publicIpAddress;
             std::map<std::string, std::map<std::string, std::string>> _networkStats;
 
             void updateNetworkInfo();
