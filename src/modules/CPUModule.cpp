@@ -24,7 +24,7 @@ namespace Krell {
 
     std::vector<Chart> CPUModule::getCharts() {
         this->_cpuUsageHistory.push_back(_cpuUsage);
-        if (this->_cpuUsageHistory.size() > 60) {
+        if (this->_cpuUsageHistory.size() > 32) {
             this->_cpuUsageHistory.erase(this->_cpuUsageHistory.begin());
         }
         std::string title = "CPU Usage History " + std::to_string(_cpuUsageHistory.back()) + "%";
