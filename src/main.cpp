@@ -8,6 +8,7 @@
 #include "Core.hpp"
 #include "modules/SystemInfo.hpp"
 #include "modules/DateTimeModule.hpp"
+#include "modules/NetworkModule.hpp"
 #include "displays/DisplayManager.hpp"
 #include "displays/NCursesDisplay.hpp"
 #include <iostream>
@@ -28,6 +29,9 @@ int main(void)
 
         auto display = std::make_shared<Krell::NCursesDisplay>();
         core.setDisplay(display);
+
+        auto networkModule = std::make_shared<Krell::NetworkModule>();
+        core.addModule("network", networkModule);
 
         core.init();
         core.run();
