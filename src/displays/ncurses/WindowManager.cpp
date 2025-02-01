@@ -64,4 +64,13 @@ namespace Krell {
     WindowManager::ConstIterator WindowManager::end() const {
         return this->_windows.end();
     }
+
+    void WindowManager::removeWindow(const std::string & string) {
+        auto it = this->_windows.find(string);
+        if (it != this->_windows.end()) {
+            del_panel(it->second.panel);
+            delwin(it->second.window);
+            this->_windows.erase(it);
+        }
+    }
 }

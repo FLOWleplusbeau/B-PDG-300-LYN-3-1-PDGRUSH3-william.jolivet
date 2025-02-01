@@ -34,7 +34,6 @@ int main(void)
         dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
         core.addModule("datetime", dateTimeModule);
 
-
         auto ramModule = std::make_shared<Krell::RAMModule>();
         core.addModule("ram", ramModule);
 
@@ -44,16 +43,14 @@ int main(void)
         //auto networkModule = std::make_shared<Krell::NetworkModule>();
         //core.addModule("network", networkModule);
 
-        // auto soundModule = std::make_shared<Krell::SoundModule>();
-        // core.addModule("sound", soundModule);
+        auto soundModule = std::make_shared<Krell::SoundModule>();
+        core.addModule("sound", soundModule);
 
-        // auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
-        // core.addModule("temperature", temperatureModule);
+        auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
+        core.addModule("temperature", temperatureModule);
 
         auto display = std::make_shared<Krell::NCursesDisplay>();
-
         core.setDisplay(display);
-
         core.init();
         core.run();
     } catch (const std::exception& e) {

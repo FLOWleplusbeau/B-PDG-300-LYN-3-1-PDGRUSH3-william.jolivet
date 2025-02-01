@@ -27,6 +27,7 @@ SRC			=	src/main.cpp 							\
 				src/modules/NetworkModule.cpp			\
 				src/modules/DateTimeModule.cpp			\
 				src/modules/TemperatureModule.cpp		\
+				src/modules/SoundModule.cpp				\
 				src/displays/NCursesDisplay.cpp			\
 				src/displays/ncurses/ColorManager.cpp	\
 				src/displays/ncurses/WindowManager.cpp	\

@@ -20,6 +20,8 @@ namespace Krell {
 
             void update() override;
             std::vector<std::string> getRawData() const override;
+            int getVolume() const;
+            std::string getDevice() const;
 
         protected:
         private:
