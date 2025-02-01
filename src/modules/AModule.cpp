@@ -7,47 +7,49 @@
 
 #include "../../include/AModule.hpp"
 
-Krell::AModule::AModule() : _enabled(true), _name("undefined")
-{
-}
+namespace Krell {
+    AModule::AModule() : _enabled(true), _name("undefined")
+    {
+    }
 
-Krell::AModule::AModule(std::string name) : _enabled(true), _name(name)
-{
-}
+    AModule::AModule(std::string name) : _enabled(true), _name(name)
+    {
+    }
 
-Krell::AModule::AModule(bool enable, std::string name) : _enabled(enable), _name(name)
-{
-}
+    AModule::AModule(bool enable, std::string name) : _enabled(enable), _name(name)
+    {
+    }
 
-Krell::AModule::~AModule()
-{
-}
+    AModule::~AModule()
+    {
+    }
 
-void Krell::AModule::update()
-{
-}
+    void AModule::update()
+    {
+    }
 
-std::string Krell::AModule::getName() const
-{
-    return this->_name;
-}
+    std::string AModule::getName() const
+    {
+        return this->_name;
+    }
 
-std::vector<std::string> Krell::AModule::getRawData() const
-{
-    return {};
-}
+    std::vector<std::string> AModule::getRawData() const
+    {
+        return {};
+    }
 
-std::vector<Krell::Chart> Krell::AModule::getCharts()
-{
-    return {};
-}
+    std::vector<std::shared_ptr<IGraphics>> AModule::getGraphics()
+    {
+        return _graphics;
+    }
 
-bool Krell::AModule::isEnabled() const
-{
-    return this->_enabled;
-}
+    bool AModule::isEnabled() const
+    {
+        return this->_enabled;
+    }
 
-void Krell::AModule::setEnabled(bool state)
-{
-    this->_enabled = state;
+    void AModule::setEnabled(bool state)
+    {
+        this->_enabled = state;
+    }
 }
