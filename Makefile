@@ -21,7 +21,8 @@ SRC         =   src/main.cpp \
                 src/modules/NetworkModule.cpp \
                 src/modules/DateTimeModule.cpp \
                 src/displays/DisplayManager.cpp \
-                src/displays/NCursesDisplay.cpp
+                src/displays/NCursesDisplay.cpp \
+                src/modules/BatteryModule.cpp
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 

@@ -8,6 +8,7 @@
 #include "Core.hpp"
 #include "modules/SystemInfo.hpp"
 #include "modules/DateTimeModule.hpp"
+#include "modules/BatteryModule.hpp"
 #include "displays/DisplayManager.hpp"
 #include "displays/NCursesDisplay.hpp"
 #include <iostream>
@@ -26,7 +27,12 @@ int main(void)
         dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
         core.addModule("datetime", dateTimeModule);
 
+        auto battery = std::make_shared<Krell::BatteryModule>();
+        core.addModule("battery", battery);
+
         auto display = std::make_shared<Krell::NCursesDisplay>();
+        
+        
         core.setDisplay(display);
 
         core.init();
