@@ -5,7 +5,35 @@
 ** main
 */
 
-int main()
+#include "Core.hpp"
+#include "modules/SystemInfo.hpp"
+#include "modules/DateTimeModule.hpp"
+#include "displays/DisplayManager.hpp"
+#include "displays/NCursesDisplay.hpp"
+#include <iostream>
+#include <stdexcept>
+
+int main(void)
 {
-    return (0);
+    try {
+        Krell::Core core;
+        
+        auto sysInfo = std::make_shared<Krell::SystemInfo>();
+        core.addModule("sysinfo", sysInfo);
+
+        auto dateTimeModule = std::make_shared<Krell::DateTimeModule>();
+        dateTimeModule->setTimeFormat(Krell::DateTimeModule::TimeFormat::H24);
+        dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
+        core.addModule("datetime", dateTimeModule);
+
+        auto display = std::make_shared<Krell::NCursesDisplay>();
+        core.setDisplay(display);
+
+        core.init();
+        core.run();
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+        return 1;
+    }
+    return 0;
 }
