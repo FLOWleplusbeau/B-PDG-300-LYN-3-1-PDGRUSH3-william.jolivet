@@ -5,7 +5,7 @@
 ** DisplayManager
 */
 
-#include "displays/DisplayManager.hpp"
+#include "../../include/displays/DisplayManager.hpp"
 #include <stdexcept>
 
 namespace Krell {

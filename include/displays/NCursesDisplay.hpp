@@ -8,7 +8,7 @@
 #ifndef NCURSESDISPLAY_HPP_
     #define NCURSESDISPLAY_HPP_
 
-    #include "IDisplay.hpp"
+    #include "../IDisplay.hpp"
     #include <ncurses.h>
     #include <panel.h>
     #include <memory>
@@ -39,7 +39,7 @@ namespace Krell {
             int _maxY;
             int _maxX;
             std::map<std::string, ModuleWindow> _windows;
-            
+
             // Mouse handling
             MEVENT _mouseEvent;
             bool _isDragging;

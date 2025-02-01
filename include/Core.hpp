@@ -11,6 +11,7 @@
     #include "IModule.hpp"
     #include "IDisplay.hpp"
     #include <memory>
+#include <stdexcept>
     #include <vector>
     #include <map>
     #include <string>
@@ -85,7 +86,7 @@ namespace Krell {
 
         // Display
         std::shared_ptr<IDisplay> _currentDisplay;
-        
+
         // Modules
         std::map<std::string, std::shared_ptr<IModule>> _modules;
         std::vector<std::string> _moduleOrder;
@@ -99,7 +100,7 @@ namespace Krell {
         void handleDisplaySwitch(DisplayType newType);
         void cleanupModules();
         void validateModuleOrder();
-        
+
         // Configuration helpers
         struct Config {
             struct ModuleConfig {
@@ -107,12 +108,12 @@ namespace Krell {
                 size_t order;
                 std::map<std::string, std::string> settings;
             };
-            
+
             DisplayType defaultDisplay;
             int refreshRate;
             std::map<std::string, ModuleConfig> modules;
         };
-        
+
         Config _config;
         void applyConfig(const Config& config);
         void loadDefaultConfig();
@@ -120,7 +121,7 @@ namespace Krell {
         // Error handling
         class CoreException : public std::runtime_error {
         public:
-            explicit CoreException(const std::string& message) 
+            explicit CoreException(const std::string& message)
                 : std::runtime_error(message) {}
         };
 
@@ -136,7 +137,7 @@ namespace Krell {
         // Static methods for system compatibility
         static bool isSystemCompatible();
         static std::string getSystemInfo();
-        
+
         // Factory methods for module creation
         template<typename T, typename... Args>
         std::shared_ptr<IModule> createModule(Args&&... args) {

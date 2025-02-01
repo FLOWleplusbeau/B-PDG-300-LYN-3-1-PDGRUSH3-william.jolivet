@@ -5,8 +5,7 @@
 ** NCursesDisplay
 */
 
-#include "displays/NCursesDisplay.hpp"
-#include <algorithm>
+#include "../../include/displays/NCursesDisplay.hpp"
 #include <cstring>
 
 namespace Krell {
@@ -17,7 +16,7 @@ namespace Krell {
         BORDER_PAIR = 4
     };
 
-    NCursesDisplay::NCursesDisplay() 
+    NCursesDisplay::NCursesDisplay()
         : _initialized(false), _maxY(0), _maxX(0), _isDragging(false) {}
 
     NCursesDisplay::~NCursesDisplay()
@@ -81,7 +80,7 @@ namespace Krell {
         int currentY = 0;
         for (const auto& module : modules) {
             auto moduleName = module->getName();
-            
+
             // Create or update window for module
             if (this->_windows.find(moduleName) == this->_windows.end()) {
                 int height = calculateModuleHeight(module);
@@ -129,7 +128,7 @@ namespace Krell {
         // Draw module data
         wattron(w, COLOR_PAIR(NORMAL_PAIR));
         int y = 1;
-        for (const auto& data : module->getData()) {
+        for (const auto& data : module->getRawData()) {
             mvwprintw(w, y++, 2, "%s", data.c_str());
         }
         wattroff(w, COLOR_PAIR(NORMAL_PAIR));
@@ -202,7 +201,7 @@ namespace Krell {
 
     int NCursesDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module)
     {
-        return module->getData().size() + 2; // Data lines + border
+        return module->getRawData().size() + 2; // Data lines + border
     }
 
     void NCursesDisplay::updatePanelOrder()

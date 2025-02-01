@@ -5,7 +5,7 @@
 ** SystemInfo
 */
 
-#include "modules/SystemInfo.hpp"
+#include "../../include/modules/SystemInfo.hpp"
 #include <unistd.h>
 #include <limits.h>
 #include <sys/utsname.h>
@@ -20,9 +20,13 @@
 #endif
 
 namespace Krell {
-    SystemInfo::SystemInfo() : _enabled(true)
+    SystemInfo::SystemInfo() : AModule(true, "System Information"), _hostname("Unknown"), _username("Unknown"), _osName("Unknown"), _kernelVersion("Unknown")
     {
         update();
+    }
+
+    SystemInfo::~SystemInfo()
+    {
     }
 
     void SystemInfo::update()
@@ -32,12 +36,7 @@ namespace Krell {
         updateOSInfo();
     }
 
-    std::string SystemInfo::getName() const
-    {
-        return "System Information";
-    }
-
-    std::vector<std::string> SystemInfo::getData() const
+    std::vector<std::string> SystemInfo::getRawData() const
     {
         return {
             "Hostname: " + this->_hostname,
@@ -45,16 +44,6 @@ namespace Krell {
             "OS: " + this->_osName,
             "Kernel: " + this->_kernelVersion
         };
-    }
-
-    bool SystemInfo::isEnabled() const
-    {
-        return this->_enabled;
-    }
-
-    void SystemInfo::setEnabled(bool state)
-    {
-        this->_enabled = state;
     }
 
     void SystemInfo::updateHostname()

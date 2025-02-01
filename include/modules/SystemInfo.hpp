@@ -8,40 +8,25 @@
 #ifndef SYSTEMINFO_HPP_
     #define SYSTEMINFO_HPP_
 
-    #include "IModule.hpp"
+    #include "../AModule.hpp"
     #include <string>
-    #include <vector>
     #include <cstdio>
 
 namespace Krell {
-    class SystemInfo : public IModule {
+    class SystemInfo : public AModule {
         public:
             SystemInfo();
-            ~SystemInfo() override = default;
+            ~SystemInfo() override;
 
             void update() override;
-            std::string getName() const override;
-            std::vector<std::string> getData() const override;
-            bool isEnabled() const override;
-            void setEnabled(bool state) override;
+            std::vector<std::string> getRawData() const override;
 
-            // Getters additionnels
-            const std::string& getHostname() const { return _hostname; }
-            const std::string& getUsername() const { return _username; }
-            const std::string& getOSName() const { return _osName; }
-            const std::string& getKernelVersion() const { return _kernelVersion; }
-
-            // Méthodes utilitaires
-            static bool isAppleSilicon() {
-                #if defined(__APPLE__) && defined(__arm64__)
-                    return true;
-                #else
-                    return false;
-                #endif
-            }
+            const std::string &getHostname() const;
+            const std::string &getUsername() const;
+            const std::string &getOSName() const;
+            const std::string &getKernelVersion() const;
 
         private:
-            bool _enabled;
             std::string _hostname;
             std::string _username;
             std::string _osName;
@@ -50,10 +35,6 @@ namespace Krell {
             void updateHostname();
             void updateUsername();
             void updateOSInfo();
-
-        protected:
-            // Méthodes protégées pour les classes dérivées potentielles
-            virtual void onUpdate() {}
     };
 }
 

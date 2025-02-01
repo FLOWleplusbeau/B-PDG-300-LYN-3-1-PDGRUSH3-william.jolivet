@@ -8,7 +8,8 @@
 #ifndef DISPLAYMANAGER_HPP_
     #define DISPLAYMANAGER_HPP_
 
-    #include "IDisplay.hpp"
+    #include "../IDisplay.hpp"
+#include <functional>
     #include <memory>
     #include <string>
     #include <map>
@@ -17,9 +18,9 @@ namespace Krell {
     class DisplayManager {
         public:
             static DisplayManager& getInstance();
-            
+
             std::shared_ptr<IDisplay> createDisplay(const std::string& type);
-            void registerDisplayType(const std::string& type, 
+            void registerDisplayType(const std::string& type,
                 std::function<std::shared_ptr<IDisplay>()> factory);
 
         private:

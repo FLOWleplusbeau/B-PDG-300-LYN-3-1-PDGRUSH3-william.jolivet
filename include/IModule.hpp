@@ -9,17 +9,16 @@
     #define IMODULE_HPP_
 
     #include <string>
-    #include <memory>
     #include <vector>
 
 namespace Krell {
     class IModule {
         public:
             virtual ~IModule() = default;
-            
+
             virtual void update() = 0;
             virtual std::string getName() const = 0;
-            virtual std::vector<std::string> getData() const = 0;
+            virtual std::vector<std::string> getRawData() const = 0;
             virtual bool isEnabled() const = 0;
             virtual void setEnabled(bool state) = 0;
     };

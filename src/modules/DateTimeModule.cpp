@@ -5,7 +5,7 @@
 ** DateTimeModule
 */
 
-#include "modules/DateTimeModule.hpp"
+#include "../../include/modules/DateTimeModule.hpp"
 #include <ctime>
 #include <iomanip>
 #include <sstream>
@@ -19,7 +19,7 @@
 
 namespace Krell {
     DateTimeModule::DateTimeModule() :
-        _enabled(true),
+        AModule(true, "Date and Time"),
         _timeFormat(TimeFormat::H24),
         _dateFormat(DateFormat::ISO),
         _showSeconds(true),
@@ -45,12 +45,7 @@ namespace Krell {
         }
     }
 
-    std::string DateTimeModule::getName() const
-    {
-        return "Date & Time";
-    }
-
-    std::vector<std::string> DateTimeModule::getData() const
+    std::vector<std::string> DateTimeModule::getRawData() const
     {
         std::vector<std::string> data;
         data.push_back("Time: " + this->_currentTime);
@@ -60,16 +55,6 @@ namespace Krell {
         }
         data.push_back("Uptime: " + this->_uptime);
         return data;
-    }
-
-    bool DateTimeModule::isEnabled() const
-    {
-        return this->_enabled;
-    }
-
-    void DateTimeModule::setEnabled(bool state)
-    {
-        this->_enabled = state;
     }
 
     void DateTimeModule::setTimeFormat(TimeFormat format)
@@ -111,7 +96,7 @@ namespace Krell {
         }
 
         ss << ":" << std::setfill('0') << std::setw(2) << local_tm.tm_min;
-        
+
         if (this->_showSeconds) {
             ss << ":" << std::setfill('0') << std::setw(2) << local_tm.tm_sec;
         }
@@ -165,11 +150,11 @@ namespace Krell {
             struct timeval boottime;
             size_t len = sizeof(boottime);
             int mib[2] = { CTL_KERN, KERN_BOOTTIME };
-            
+
             if (sysctl(mib, 2, &boottime, &len, NULL, 0) < 0) {
                 return "Unknown";
             }
-            
+
             time_t uptime = time(NULL) - boottime.tv_sec;
         #else
             struct sysinfo si;
@@ -214,7 +199,7 @@ namespace Krell {
     std::string DateTimeModule::getOrdinalSuffix(int day) const
     {
         if (day >= 11 && day <= 13) return "th";
-        
+
         switch (day % 10) {
             case 1: return "st";
             case 2: return "nd";

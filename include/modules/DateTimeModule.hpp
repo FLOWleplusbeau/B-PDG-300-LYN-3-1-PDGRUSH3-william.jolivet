@@ -8,14 +8,12 @@
 #ifndef DATETIMEMODULE_HPP_
     #define DATETIMEMODULE_HPP_
 
-    #include "IModule.hpp"
+    #include "../AModule.hpp"
     #include <string>
-    #include <vector>
     #include <chrono>
-    #include <map>
 
 namespace Krell {
-    class DateTimeModule : public IModule {
+    class DateTimeModule : public AModule {
         public:
             enum class TimeFormat {
                 H24,    // 24-hour format
@@ -33,11 +31,7 @@ namespace Krell {
             ~DateTimeModule() override = default;
 
             void update() override;
-            std::string getName() const override;
-            std::vector<std::string> getData() const override;
-            bool isEnabled() const override;
-            void setEnabled(bool state) override;
-
+            std::vector<std::string> getRawData() const override;
             void setTimeFormat(TimeFormat format);
             void setDateFormat(DateFormat format);
             void setShowSeconds(bool show);
@@ -45,13 +39,12 @@ namespace Krell {
             void setTimeZone(const std::string& timezone);
 
         private:
-            bool _enabled;
             TimeFormat _timeFormat;
             DateFormat _dateFormat;
             bool _showSeconds;
             bool _showTimezone;
             std::string _timezone;
-            
+
             std::string _currentTime;
             std::string _currentDate;
             std::string _currentTimezone;

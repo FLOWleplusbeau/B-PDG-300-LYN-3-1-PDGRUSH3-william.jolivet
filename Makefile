@@ -14,6 +14,7 @@ OBJ_DIR = obj
 
 SRC         =   src/main.cpp \
                 src/Core.cpp \
+                src/modules/AModule.cpp \
                 src/modules/SystemInfo.cpp \
                 src/modules/CPUModule.cpp \
                 src/modules/RAMModule.cpp \
