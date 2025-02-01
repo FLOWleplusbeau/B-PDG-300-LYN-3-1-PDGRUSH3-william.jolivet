@@ -24,6 +24,7 @@ namespace Krell {
             virtual void update();
             virtual std::string getName() const;
             virtual std::vector<std::string> getRawData() const;
+            virtual std::vector<Chart> getCharts();
             virtual bool isEnabled() const;
             virtual void setEnabled(bool state);
 

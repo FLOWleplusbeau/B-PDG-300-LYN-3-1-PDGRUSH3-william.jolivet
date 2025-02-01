@@ -6,6 +6,7 @@
 */
 
 #include "../../include/displays/NCursesDisplay.hpp"
+#include <algorithm>
 #include <cstring>
 
 namespace Krell {
@@ -44,11 +45,11 @@ namespace Krell {
         // Initialize colors
         initColors();
 
-        // Enable function keys and arrow keys
         keypad(stdscr, TRUE);
 
         this->_initialized = true;
         refresh();
+        timeout(0);
     }
 
     void NCursesDisplay::cleanup()
@@ -133,12 +134,69 @@ namespace Krell {
         }
         wattroff(w, COLOR_PAIR(NORMAL_PAIR));
 
+        this->drawCharts(module, w, y);
+
         wnoutrefresh(w);
+    }
+
+    void NCursesDisplay::drawCharts(const std::shared_ptr<IModule>& module, WINDOW *&w, int &y)
+    {
+        // Draw charts
+        const int CHART_HEIGHT = 10; // Fixed height for charts
+        const int CHART_WIDTH = 50;  // Fixed width for charts
+        const int LEFT_MARGIN = 2;   // Left margin for the chart
+
+        for (const auto& chart : module->getCharts()) {
+            // Draw chart title
+            wattron(w, COLOR_PAIR(NORMAL_PAIR) | A_BOLD);
+            mvwprintw(w, y++, LEFT_MARGIN, "%s", chart.getTitle().c_str());
+            wattroff(w, COLOR_PAIR(NORMAL_PAIR) | A_BOLD);
+
+            const auto& data = chart.getData();
+            if (data.empty()) continue;
+
+            // Find max value for scaling
+            float maxVal = *std::max_element(data.begin(), data.end());
+            if (maxVal == 0) maxVal = 1; // Prevent division by zero
+
+            // Draw chart
+            for (int i = 0; i < CHART_HEIGHT; i++) {
+                mvwprintw(w, y + i, LEFT_MARGIN, "|");
+            }
+
+            // Draw horizontal line at the bottom
+            mvwprintw(w, y + CHART_HEIGHT - 1, LEFT_MARGIN, "+");
+            for (int i = 0; i < CHART_WIDTH && i < static_cast<int>(data.size()); i++) {
+                mvwprintw(w, y + CHART_HEIGHT - 1, LEFT_MARGIN + 1 + i, "-");
+            }
+
+            // Draw data points
+            for (size_t i = 0; i < data.size() && i < static_cast<size_t>(CHART_WIDTH); i++) {
+                float normalizedHeight = (data[i] / maxVal) * (CHART_HEIGHT - 2);
+                int pointY = y + CHART_HEIGHT - 2 - static_cast<int>(normalizedHeight);
+
+                // Ensure point is within bounds
+                pointY = std::max(y, std::min(pointY, y + CHART_HEIGHT - 2));
+
+                mvwaddch(w, pointY, LEFT_MARGIN + 1 + i, '*');
+
+                // Draw vertical line below point
+                for (int j = pointY + 1; j < y + CHART_HEIGHT - 1; j++) {
+                    mvwaddch(w, j, LEFT_MARGIN + 1 + i, '|');
+                }
+            }
+
+            y += CHART_HEIGHT + 1; // Move to next chart position
+        }
     }
 
     void NCursesDisplay::handleEvents()
     {
         int ch = getch();
+        if (ch == ERR) {
+            refresh();
+            return;
+        }
         if (ch == KEY_MOUSE) {
             handleMouseEvent();
         } else {
@@ -201,7 +259,16 @@ namespace Krell {
 
     int NCursesDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module)
     {
-        return module->getRawData().size() + 2; // Data lines + border
+        int height = module->getRawData().size() + 2; // Data lines + border
+
+        // Add space for charts
+        const int CHART_HEIGHT = 10;
+        for (const auto& chart : module->getCharts()) {
+            (void)chart; // Unused
+            height += CHART_HEIGHT + 2; // Chart height + title + spacing
+        }
+
+        return height;
     }
 
     void NCursesDisplay::updatePanelOrder()

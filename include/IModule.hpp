@@ -10,6 +10,7 @@
 
     #include <string>
     #include <vector>
+    #include "Chart.hpp"
 
 namespace Krell {
     class IModule {
@@ -19,6 +20,7 @@ namespace Krell {
             virtual void update() = 0;
             virtual std::string getName() const = 0;
             virtual std::vector<std::string> getRawData() const = 0;
+            virtual std::vector<Chart> getCharts() = 0;
             virtual bool isEnabled() const = 0;
             virtual void setEnabled(bool state) = 0;
     };

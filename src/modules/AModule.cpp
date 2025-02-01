@@ -37,6 +37,11 @@ std::vector<std::string> Krell::AModule::getRawData() const
     return {};
 }
 
+std::vector<Krell::Chart> Krell::AModule::getCharts()
+{
+    return {};
+}
+
 bool Krell::AModule::isEnabled() const
 {
     return this->_enabled;

@@ -5,33 +5,39 @@
 ** main
 */
 
-#include "Core.hpp"
-#include "modules/SystemInfo.hpp"
-#include "modules/DateTimeModule.hpp"
-#include "modules/NetworkModule.hpp"
-#include "displays/DisplayManager.hpp"
-#include "displays/NCursesDisplay.hpp"
+#include "../include/Core.hpp"
+#include "../include/modules/SystemInfo.hpp"
+#include "../include/modules/DateTimeModule.hpp"
+#include "../include/modules/RAMModule.hpp"
+#include "../include/modules/CPUModule.hpp"
+#include "../include/modules/NetworkModule.hpp"
+#include "../include/displays/NCursesDisplay.hpp"
 #include <iostream>
-#include <stdexcept>
 
 int main(void)
 {
     try {
         Krell::Core core;
-        
+
+        auto network = std::make_shared<Krell::NetworkModule>();
+        core.addModule("network", network);
+
         auto sysInfo = std::make_shared<Krell::SystemInfo>();
         core.addModule("sysinfo", sysInfo);
+
+        auto cpuInfo = std::make_shared<Krell::CPUModule>();
+        core.addModule("cpuinfo", cpuInfo);
 
         auto dateTimeModule = std::make_shared<Krell::DateTimeModule>();
         dateTimeModule->setTimeFormat(Krell::DateTimeModule::TimeFormat::H24);
         dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
         core.addModule("datetime", dateTimeModule);
 
+        auto ramModule = std::make_shared<Krell::RAMModule>();
+        core.addModule("ram", ramModule);
+
         auto display = std::make_shared<Krell::NCursesDisplay>();
         core.setDisplay(display);
-
-        auto networkModule = std::make_shared<Krell::NetworkModule>();
-        core.addModule("network", networkModule);
 
         core.init();
         core.run();

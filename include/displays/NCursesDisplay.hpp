@@ -57,6 +57,7 @@ namespace Krell {
             void handleKeyboard();
             int calculateModuleHeight(const std::shared_ptr<IModule>& module);
             void updatePanelOrder();
+            void drawCharts(const std::shared_ptr<IModule>& module, WINDOW *&w, int &y);
     };
 }
 
