@@ -14,6 +14,7 @@
 #include "../include/modules/SoundModule.hpp"
 #include "../include/modules/TemperatureModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
+#include "../include/displays/SFMLDisplay.hpp"
 #include "../include/modules/BatteryModule.hpp"
 
 #include <iostream>
@@ -49,7 +50,7 @@ int main(void)
         auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
         core.addModule("temperature", temperatureModule);
 
-        auto display = std::make_shared<Krell::NCursesDisplay>();
+        auto display = std::make_shared<Krell::SFMLDisplay>();
         core.setDisplay(display);
         core.init();
         core.run();

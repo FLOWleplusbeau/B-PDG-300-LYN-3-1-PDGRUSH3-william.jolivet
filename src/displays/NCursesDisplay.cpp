@@ -9,7 +9,6 @@
 #include "../../include/displays/ncurses/ColorManager.hpp"
 #include "../../include/displays/ncurses/WindowManager.hpp"
 #include "../../include/displays/NCursesDisplay.hpp"
-#include <iostream>
 
 namespace Krell {
     NCursesDisplay::NCursesDisplay()

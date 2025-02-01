@@ -8,11 +8,11 @@
 #ifndef NCURSESDISPLAY_HPP_
     #define NCURSESDISPLAY_HPP_
 
-    #include "../Core.hpp"
-    #include "../IDisplay.hpp"
-    #include "ncurses/WindowManager.hpp"
-    #include <ncurses.h>
-    #include <memory>
+#include "../Core.hpp"
+#include "../IDisplay.hpp"
+#include "ncurses/WindowManager.hpp"
+#include <ncurses.h>
+#include <memory>
 
 namespace Krell {
     class NCursesDisplay : public IDisplay {
