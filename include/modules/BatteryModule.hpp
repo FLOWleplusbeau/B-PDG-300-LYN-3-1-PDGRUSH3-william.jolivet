@@ -34,6 +34,7 @@ namespace Krell {
             std::string getStatus();
             double getCurrent();
             double getVoltage();
+            std::vector<float> _batterylvlHistory;
     };
 }
 
