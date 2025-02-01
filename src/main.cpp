@@ -50,7 +50,7 @@ int main(void)
         // auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
         // core.addModule("temperature", temperatureModule);
 
-        auto display = std::make_shared<Krell::SFMLDisplay>();
+        auto display = std::make_shared<Krell::NCursesDisplay>();
         core.setDisplay(display);
         core.init();
         core.run();

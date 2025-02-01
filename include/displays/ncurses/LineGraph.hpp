@@ -7,16 +7,16 @@
 
 #ifndef LINEGRAPH_HPP_
 #define LINEGRAPH_HPP_
-    #include "../IGraphics.hpp"
+    #include "../AGraphics.hpp"
 
 namespace Krell {
-    class LineGraph : public IGraphics {
-    private:
-        static constexpr int HEIGHT = 2;
-    public:
-        LineGraph(const std::string& title = "") { this->title = title; }
-        void draw(WINDOW* window, int& currentY) const override;
-        static constexpr int getHeight() { return HEIGHT; }
+    class LineGraph : public AGraphics {
+        public:
+            static constexpr int HEIGHT = 2;
+
+            LineGraph(const std::string& title = "");
+            void draw(WINDOW* window, int& currentY) const override;
+            void drawTitle(WINDOW* window, int& currentY) const;
     };
 }
 #endif /* !LINEGRAPH_HPP_ */

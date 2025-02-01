@@ -10,7 +10,7 @@
 
     #include <string>
     #include <vector>
-    #include "displays/IGraphics.hpp"
+    #include "displays/AGraphics.hpp"
     #include <memory>
 
 namespace Krell {
@@ -21,7 +21,7 @@ namespace Krell {
             virtual void update() = 0;
             virtual std::string getName() const = 0;
             virtual std::vector<std::string> getRawData() const = 0;
-            virtual std::vector<std::shared_ptr<IGraphics>> getGraphics() = 0;
+            virtual std::vector<std::shared_ptr<AGraphics>> getGraphics() = 0;
             virtual bool isEnabled() const = 0;
             virtual void setEnabled(bool state) = 0;
     };

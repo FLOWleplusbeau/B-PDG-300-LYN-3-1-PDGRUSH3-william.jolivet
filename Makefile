@@ -36,6 +36,7 @@ SRC			=	src/main.cpp 							\
 				src/displays/ncurses/WindowManager.cpp	\
 				src/utils/CPUUtils.cpp					\
 				src/modules/BatteryModule.cpp 			\
+				src/displays/AGraphics.cpp				\
 				src/displays/ncurses/AxisGraph.cpp		\
 				src/displays/ncurses/LineGraph.cpp		\
 

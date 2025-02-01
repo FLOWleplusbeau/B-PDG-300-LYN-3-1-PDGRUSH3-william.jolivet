@@ -7,17 +7,18 @@
 
 #ifndef AXISGRAPH_HPP_
     #define AXISGRAPH_HPP_
-    #include "../IGraphics.hpp"
+    #include "../AGraphics.hpp"
 
 namespace Krell {
-    class AxisGraph : public IGraphics {
+    class AxisGraph : public AGraphics {
         private:
-            static constexpr int HEIGHT = 10;
 
         public:
-            AxisGraph(const std::string& title = "") { this->title = title; }
+            static constexpr int HEIGHT = 10;
+
+            AxisGraph(const std::string& title = "");
             void draw(WINDOW* window, int& currentY) const override;
-            static constexpr int getHeight() { return HEIGHT; }
+            void drawTitle(WINDOW* window, int& currentY) const;
     };
 }
 

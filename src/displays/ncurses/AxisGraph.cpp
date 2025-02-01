@@ -6,7 +6,12 @@
 */
 
 #include "displays/ncurses/AxisGraph.hpp"
+
 namespace Krell {
+    AxisGraph::AxisGraph(const std::string& title) {
+        this->title = title;
+    }
+
     void AxisGraph::draw(WINDOW* window, int& currentY) const {
         drawTitle(window, currentY);
         
@@ -37,6 +42,12 @@ namespace Krell {
         }
 
         currentY += HEIGHT + 1;
+    }
+
+    void AxisGraph::drawTitle(WINDOW* window, int& currentY) const {
+        wattron(window, COLOR_PAIR(2) | A_BOLD);
+        mvwprintw(window, currentY++, MARGIN, "%s", title.c_str());
+        wattroff(window, COLOR_PAIR(2) | A_BOLD);
     }
 }
 

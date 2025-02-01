@@ -12,7 +12,7 @@
 #include <vector>
 #include <memory>
 #include "IModule.hpp"
-#include "displays/IGraphics.hpp"
+#include "displays/AGraphics.hpp"
 
 namespace Krell {
     class AModule: virtual public IModule {
@@ -25,14 +25,14 @@ namespace Krell {
             virtual void update();
             virtual std::string getName() const;
             virtual std::vector<std::string> getRawData() const;
-            virtual std::vector<std::shared_ptr<IGraphics>> getGraphics();
+            virtual std::vector<std::shared_ptr<AGraphics>> getGraphics();
             virtual bool isEnabled() const;
             virtual void setEnabled(bool state);
 
         protected:
             bool _enabled;
             std::string _name;
-            std::vector<std::shared_ptr<IGraphics>> _graphics;
+            std::vector<std::shared_ptr<AGraphics>> _graphics;
     };
 }
 

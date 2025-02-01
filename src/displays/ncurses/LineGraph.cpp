@@ -33,4 +33,14 @@ namespace Krell {
         mvwprintw(window, currentY, MARGIN + WIDTH + 1, "]");
         currentY += 2;
     }
+
+    void LineGraph::drawTitle(WINDOW* window, int& currentY) const {
+        wattron(window, COLOR_PAIR(2) | A_BOLD);
+        mvwprintw(window, currentY++, MARGIN, "%s", title.c_str());
+        wattroff(window, COLOR_PAIR(2) | A_BOLD);
+    }
+
+    LineGraph::LineGraph(const std::string& title) {
+        this->title = title;
+    }
 }

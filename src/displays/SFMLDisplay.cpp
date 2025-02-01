@@ -243,6 +243,13 @@ namespace Krell {
     }
 
     int SFMLDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module) {
-        return (module->getRawData().size() * 20) + (MODULE_MARGIN * 3) + 24;
+        int height = (module->getRawData().size() * 20) + (MODULE_MARGIN * 3) + 24;
+        
+        const auto& charts = module->getGraphics();
+        if (!charts.empty()) {
+            // height += charts.size() * (CHART_HEIGHT + CHART_MARGIN + 20);
+        }
+        
+        return height;
     }
 }

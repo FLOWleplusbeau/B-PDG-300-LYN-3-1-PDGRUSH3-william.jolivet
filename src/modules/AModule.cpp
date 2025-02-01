@@ -38,7 +38,7 @@ namespace Krell {
         return {};
     }
 
-    std::vector<std::shared_ptr<IGraphics>> AModule::getGraphics()
+    std::vector<std::shared_ptr<AGraphics>> AModule::getGraphics()
     {
         return _graphics;
     }

@@ -157,10 +157,10 @@ namespace Krell {
         
         for (const auto& graph : module->getGraphics()) {
             if (auto axisGraph = std::dynamic_pointer_cast<AxisGraph>(graph)) {
-                height += AxisGraph::getHeight() + 1;
+                height += AxisGraph::HEIGHT + 1;
             }
             if (auto lineGraph = std::dynamic_pointer_cast<LineGraph>(graph)) {
-                height += LineGraph::getHeight() + 1;
+                height += LineGraph::HEIGHT + 1;
             }
         }
         return height;
