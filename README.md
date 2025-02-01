@@ -1,1 +1,0 @@
-![Image du ncurse](https://i.imgur.com/0U5tT1Y.png)
