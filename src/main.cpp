@@ -12,6 +12,7 @@
 #include "../include/modules/CPUModule.hpp"
 #include "../include/modules/NetworkModule.hpp"
 #include "../include/modules/SoundModule.hpp"
+#include "../include/modules/TemperatureModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
 #include "../include/modules/BatteryModule.hpp"
 
@@ -45,6 +46,9 @@ int main(void)
 
         auto soundModule = std::make_shared<Krell::SoundModule>();
         core.addModule("sound", soundModule);
+
+        auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
+        core.addModule("temperature", temperatureModule);
 
         auto display = std::make_shared<Krell::NCursesDisplay>();
         

@@ -1,0 +1,63 @@
+#include "../../include/modules/TemperatureModule.hpp"
+#include <fstream>
+#include <iostream>
+#include <sstream>
+
+namespace Krell {
+    TemperatureModule::TemperatureModule()
+        : AModule(true, "Temperature"), _temp(0)
+    {
+        updateTemperatureInfo();
+    }
+
+    TemperatureModule::~TemperatureModule()
+    {
+    }
+
+    void TemperatureModule::update()
+    {
+        updateTemperatureInfo();
+        updateCPUTemperature();
+    }
+
+    void TemperatureModule::updateTemperatureInfo()
+    {
+        std::ifstream file("/sys/class/thermal/thermal_zone0/temp");
+        if (!file.is_open())
+            return;
+
+        std::string line;
+        if (std::getline(file, line))
+        {
+            std::istringstream iss(line);
+            int temp;
+            iss >> temp;
+            this->_temp = temp / 1000.0;
+        }
+        file.close();
+    }
+
+    void TemperatureModule::updateCPUTemperature() {
+        std::string command = "sensors | grep 'Package id 0' | awk '{print $4}' | tr -d '+'";
+        FILE* pipe = popen(command.c_str(), "r");
+        if (!pipe) {
+            this->_cpuTemp = this->_temp;
+            return;
+        }
+        char buffer[128];
+        std::string result = "";
+        while (fgets(buffer, sizeof(buffer), pipe) != nullptr)
+            result += buffer;
+        std::cout << result << std::endl;
+        pclose(pipe);
+        this->_cpuTemp = std::stod(result);
+    }
+
+    std::vector<std::string> TemperatureModule::getRawData() const
+    {
+        std::vector<std::string> data;
+        data.push_back("Global Temperature: " + std::to_string(this->_temp) + "°C");
+        data.push_back("CPU Temperature: " + std::to_string(this->_cpuTemp));
+        return data;
+    }
+}
