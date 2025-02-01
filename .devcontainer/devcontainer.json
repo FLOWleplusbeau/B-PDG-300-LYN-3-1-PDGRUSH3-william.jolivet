@@ -1,10 +1,18 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/cpp
 {
-	"name": "C++",
-	"build": {
-		"dockerfile": "Dockerfile"
-	}
+    "name": "C++ Container",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "runArgs": [
+        "--net=host",
+        "-e", "DISPLAY=${localEnv:IP}:0"
+    ],
+    "remoteEnv": {
+        "DISPLAY": "${localEnv:IP}:0"
+    },
+    "initializeCommand": "echo \"export IP=$(ifconfig en0 | grep inet | awk '$1==\"inet\" {print $2}')\" > \"${localWorkspaceFolder}/.env\""
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
