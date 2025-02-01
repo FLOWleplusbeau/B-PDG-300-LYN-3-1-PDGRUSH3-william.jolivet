@@ -6,12 +6,13 @@
 */
 
 #ifndef AMODULE_HPP_
-    #define AMODULE_HPP_
+#define AMODULE_HPP_
 
-    #include <string>
-    #include <vector>
-
+#include <string>
+#include <vector>
+#include <memory>
 #include "IModule.hpp"
+#include "displays/IGraphics.hpp"
 
 namespace Krell {
     class AModule: virtual public IModule {
@@ -24,21 +25,15 @@ namespace Krell {
             virtual void update();
             virtual std::string getName() const;
             virtual std::vector<std::string> getRawData() const;
-            virtual std::vector<Chart> getCharts();
+            virtual std::vector<std::shared_ptr<IGraphics>> getGraphics();
             virtual bool isEnabled() const;
             virtual void setEnabled(bool state);
 
-            static bool isAppleSilicon() {
-                #if defined(__APPLE__) && defined(__arm64__)
-                    return true;
-                #else
-                    return false;
-                #endif
-            }
         protected:
             bool _enabled;
             std::string _name;
+            std::vector<std::shared_ptr<IGraphics>> _graphics;
     };
 }
 
-#endif /* !AMODULE_HPP_ */
+#endif
