@@ -11,7 +11,7 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 
 SRC_DIR = src
 OBJ_DIR = obj
-LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel
+LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel -lcriterion
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
