@@ -8,6 +8,7 @@
 #ifndef NCURSESDISPLAY_HPP_
     #define NCURSESDISPLAY_HPP_
 
+    #include "../Core.hpp"
     #include "../IDisplay.hpp"
     #include "ncurses/WindowManager.hpp"
     #include <ncurses.h>
@@ -19,11 +20,11 @@ namespace Krell {
             NCursesDisplay();
             ~NCursesDisplay() override;
 
-            void init() override;
+            void init(Core *core) override;
             void cleanup() override;
             void refresh() override;
             void draw(const std::vector<std::shared_ptr<IModule>>& modules) override;
-            void handleEvents() override;
+            void handleEvents(Core *core) override;
 
         private:
             bool _initialized;

@@ -22,7 +22,7 @@ namespace Krell {
     {
         if (!this->_currentDisplay)
             throw std::runtime_error("No display set");
-        this->_currentDisplay->init();
+        this->_currentDisplay->init(this);
     }
 
     void Core::run()
@@ -34,7 +34,7 @@ namespace Krell {
             auto start = std::chrono::steady_clock::now();
 
             this->updateModules();
-            this->_currentDisplay->handleEvents();
+            this->_currentDisplay->handleEvents(this);
             this->_currentDisplay->draw(this->getActiveModules());
             this->_currentDisplay->refresh();
 
@@ -98,13 +98,6 @@ namespace Krell {
         this->_currentDisplay = display;
     }
 
-    void Core::switchDisplay(std::shared_ptr<IDisplay> newDisplay)
-    {
-        if (this->_currentDisplay)
-            this->_currentDisplay->cleanup();
-        this->_currentDisplay = newDisplay;
-        this->_currentDisplay->init();
-    }
 
     void Core::updateModules()
     {

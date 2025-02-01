@@ -38,7 +38,6 @@ namespace Krell {
         std::vector<std::shared_ptr<IModule>> getActiveModules() const;
 
         void setDisplay(std::shared_ptr<IDisplay> display);
-        void switchDisplay(std::shared_ptr<IDisplay> newDisplay);
 
     private:
         bool _running;

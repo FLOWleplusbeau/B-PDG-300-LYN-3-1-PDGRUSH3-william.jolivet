@@ -31,7 +31,9 @@ namespace Krell {
             ModuleWindow* getWindow(const std::string& name);
             void updateWindow(const std::string& name, int y);
             void clear();
-            
+
+            void removeWindow(const std::string & string);
+
             using Iterator = std::map<std::string, ModuleWindow>::iterator;
             using ConstIterator = std::map<std::string, ModuleWindow>::const_iterator;
 

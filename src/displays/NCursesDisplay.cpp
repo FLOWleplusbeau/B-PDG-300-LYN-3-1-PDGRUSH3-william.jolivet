@@ -9,20 +9,20 @@
 #include "../../include/displays/ncurses/ColorManager.hpp"
 #include "../../include/displays/ncurses/WindowManager.hpp"
 #include "../../include/displays/NCursesDisplay.hpp"
+#include <iostream>
 
 namespace Krell {
     NCursesDisplay::NCursesDisplay()
         : _initialized(false), _maxY(0), _maxX(0),
         _windowManager(std::make_unique<WindowManager>()),
         _menuWin(nullptr), _currentSelection(0) {
-        this->_selectedModules.resize(7, true);
     }
 
     NCursesDisplay::~NCursesDisplay() {
         cleanup();
     }
 
-    void NCursesDisplay::init() {
+    void NCursesDisplay::init(Core *core) {
         if (this->_initialized) return;
 
         initscr();
@@ -37,6 +37,8 @@ namespace Krell {
 
         this->_menuWin = newwin(this->_maxY, 40, 0, this->_maxX - 40);
         this->_initialized = true;
+
+        this->_selectedModules.resize(core->getActiveModules().size(), true);
         refresh();
         timeout(0);
     }
@@ -55,7 +57,7 @@ namespace Krell {
     }
 
     void NCursesDisplay::draw(const std::vector<std::shared_ptr<IModule>>& modules) {
-        clear();
+        // clear();
         int currentY = 0;
         std::vector<std::string> activeModuleNames;
         for (size_t i = 0; i < modules.size(); ++i) {
@@ -73,6 +75,8 @@ namespace Krell {
                 drawModule(modules[i], win);
                 currentY += height;
                 activeModuleNames.push_back(moduleName);
+            } else {
+                this->_windowManager->removeWindow(modules[i]->getName());
             }
         }
         drawMenu(modules);
@@ -122,7 +126,7 @@ namespace Krell {
         wnoutrefresh(this->_menuWin);
     }
 
-    void NCursesDisplay::handleEvents() {
+    void NCursesDisplay::handleEvents(Core *core) {
         switch (getch()) {
             case 'q':
                 cleanup();
@@ -135,6 +139,7 @@ namespace Krell {
                 break;
             case '\n':
                 _selectedModules[_currentSelection] = !_selectedModules[_currentSelection];
+                this->draw(core->getActiveModules());
                 break;
         }
     }
