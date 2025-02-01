@@ -8,7 +8,7 @@
 #ifndef NCURSESDISPLAY_HPP_
     #define NCURSESDISPLAY_HPP_
 
-    #include "IDisplay.hpp"
+    #include "../IDisplay.hpp"
     #include "ncurses/WindowManager.hpp"
     #include <ncurses.h>
     #include <memory>
