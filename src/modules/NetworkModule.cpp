@@ -83,14 +83,12 @@ namespace Krell {
             unsigned long txBytes, txPackets, txErrors, txDrops;
 
             iss >> interface;
-            interface = interface.substr(0, interface.size() - 1); // Remove trailing ':'
+            interface = interface.substr(0, interface.size() - 1);
 
+            // assign values to the variables
             iss >> rxBytes >> rxPackets >> rxErrors >> rxDrops;
-            // Skip remainings columns of rx
-            iss.ignore(std::numeric_limits<std::streamsize>::max(), ' ');
-            iss.ignore(std::numeric_limits<std::streamsize>::max(), ' ');
-            iss.ignore(std::numeric_limits<std::streamsize>::max(), ' ');
-            iss.ignore(std::numeric_limits<std::streamsize>::max(), ' ');
+            std::string tmp;
+            for(size_t i = 0; i < 4; ++i) iss >> tmp;
             iss >> txBytes >> txPackets >> txErrors >> txDrops;
 
             stats["RBytes"] = std::to_string(rxBytes);

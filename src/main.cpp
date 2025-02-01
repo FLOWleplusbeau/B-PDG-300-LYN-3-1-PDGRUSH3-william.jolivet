@@ -39,7 +39,6 @@ int main(void)
         auto display = std::make_shared<Krell::NCursesDisplay>();
         core.setDisplay(display);
 
-        core.disableModule("network");
         core.init();
         core.run();
     } catch (const std::exception& e) {
