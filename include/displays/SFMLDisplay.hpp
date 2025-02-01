@@ -27,8 +27,8 @@ namespace Krell {
             void handleEvents(Core *core) override;
 
         private:
-            static const int WINDOW_WIDTH = 800;
-            static const int WINDOW_HEIGHT = 600;
+            static const int WINDOW_WIDTH = 1200;
+            static const int WINDOW_HEIGHT = 800;
             static const int MODULE_MARGIN = 10;
             static const int MENU_WIDTH = 200;
 
@@ -53,6 +53,7 @@ namespace Krell {
             void loadResources();
             void createMenu(const std::vector<std::shared_ptr<IModule>>& modules);
             void updateModuleViews(const std::vector<std::shared_ptr<IModule>>& modules);
+            void updateMenuItems(const std::vector<std::shared_ptr<IModule>>& modules);
             void drawMenu();
             void drawModules();
             void handleMouseEvents(const sf::Event& event);
