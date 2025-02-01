@@ -64,6 +64,10 @@ namespace Krell {
                 auto moduleName = modules[i]->getName();
                 int height = calculateModuleHeight(modules[i]);
 
+                if (height > _maxY) {
+                    height = _maxY;
+                }
+
                 auto* win = this->_windowManager->getWindow(moduleName);
                 if (!win) {
                     this->_windowManager->createWindow(moduleName, currentY, height, this->_maxX - 40);
@@ -98,11 +102,14 @@ namespace Krell {
         wattron(w, COLOR_PAIR(ColorManager::NORMAL_PAIR));
         int y = 1;
         for (const auto& data : module->getRawData()) {
+            if (y >= win->height - 1) break;
             mvwprintw(w, y++, 2, "%s", data.c_str());
         }
         wattroff(w, COLOR_PAIR(ColorManager::NORMAL_PAIR));
 
-        ChartDrawer::drawCharts(w, module, y);
+        if (y < win->height - 1) {
+            ChartDrawer::drawCharts(w, module, y);
+        }
         wnoutrefresh(w);
     }
 
