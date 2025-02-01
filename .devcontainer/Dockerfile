@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install -y \
     libxext6 \
     libxrender1 \
     libxtst6 \
-    libxi6
+    libxi6 \
+    libsfml-dev
 
 RUN dpkg --add-architecture arm64
