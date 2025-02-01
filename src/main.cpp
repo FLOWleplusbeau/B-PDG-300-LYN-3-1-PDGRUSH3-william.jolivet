@@ -13,6 +13,7 @@
 #include "../include/modules/NetworkModule.hpp"
 #include "../include/modules/SoundModule.hpp"
 #include "../include/modules/TemperatureModule.hpp"
+#include "../include/modules/DiskUsageModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
 #include "../include/modules/BatteryModule.hpp"
 
@@ -41,8 +42,8 @@ int main(void)
         auto battery = std::make_shared<Krell::BatteryModule>();
         core.addModule("battery", battery);
 
-        // auto networkModule = std::make_shared<Krell::NetworkModule>();
-        // core.addModule("network", networkModule);
+        auto networkModule = std::make_shared<Krell::NetworkModule>();
+        core.addModule("network", networkModule);
 
         auto soundModule = std::make_shared<Krell::SoundModule>();
         core.addModule("sound", soundModule);
