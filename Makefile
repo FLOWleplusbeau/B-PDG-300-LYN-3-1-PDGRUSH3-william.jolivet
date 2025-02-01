@@ -7,8 +7,7 @@
 
 TARGET		=	MyGKrellm
 CXX			=	g++
-CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
-
+CXXFLAGS    =  -Wall -Wextra -Werror -Wno-unused-but-set-variable -std=c++17 -I./include
 SRC_DIR = src
 OBJ_DIR = obj
 
