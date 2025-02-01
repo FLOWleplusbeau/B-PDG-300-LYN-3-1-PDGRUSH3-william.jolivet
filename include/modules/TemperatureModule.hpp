@@ -20,6 +20,8 @@ namespace Krell {
 
             void update() override;
             std::vector<std::string> getRawData() const override;
+            float getTemp() const;
+            double getCPUtemp() const;
 
         protected:
         private:

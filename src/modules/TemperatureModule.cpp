@@ -58,4 +58,14 @@ namespace Krell {
         data.push_back("CPU Temperature: " + std::to_string(this->_cpuTemp) + "°C");
         return data;
     }
+
+    float TemperatureModule::getTemp() const
+    {
+        return this->_temp;
+    }
+
+    double TemperatureModule::getCPUtemp() const
+    {
+        return this->_cpuTemp;
+    }
 }
