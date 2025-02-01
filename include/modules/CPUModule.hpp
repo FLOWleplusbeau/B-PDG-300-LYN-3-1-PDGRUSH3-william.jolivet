@@ -12,7 +12,6 @@
     #include <vector>
     #include <string>
     #include <array>
-    #include <sys/sysctl.h>
 
 namespace Krell {
     class CPUModule : public IModule {
