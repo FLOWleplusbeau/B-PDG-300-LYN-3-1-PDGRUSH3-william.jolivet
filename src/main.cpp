@@ -10,6 +10,7 @@
 #include "../include/modules/DateTimeModule.hpp"
 #include "../include/modules/RAMModule.hpp"
 #include "../include/modules/CPUModule.hpp"
+#include "../include/modules/NetworkModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
 #include <iostream>
 
@@ -17,6 +18,9 @@ int main(void)
 {
     try {
         Krell::Core core;
+
+        auto network = std::make_shared<Krell::NetworkModule>();
+        core.addModule("network", network);
 
         auto sysInfo = std::make_shared<Krell::SystemInfo>();
         core.addModule("sysinfo", sysInfo);
@@ -35,6 +39,7 @@ int main(void)
         auto display = std::make_shared<Krell::NCursesDisplay>();
         core.setDisplay(display);
 
+        core.disableModule("network");
         core.init();
         core.run();
     } catch (const std::exception& e) {

@@ -12,18 +12,18 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 SRC_DIR = src
 OBJ_DIR = obj
 
-SRC         =   src/main.cpp \
-                src/Core.cpp \
-                src/Chart.cpp \
-                src/modules/AModule.cpp \
-                src/modules/SystemInfo.cpp \
-                src/modules/CPUModule.cpp \
-                src/modules/RAMModule.cpp \
-                src/modules/NetworkModule.cpp \
-                src/modules/DateTimeModule.cpp \
+SRC         =   src/main.cpp 					\
+                src/Core.cpp 					\
+                src/modules/AModule.cpp 		\
+                src/modules/SystemInfo.cpp 		\
+                src/modules/CPUModule.cpp 		\
+                src/modules/RAMModule.cpp 		\
+                src/modules/NetworkModule.cpp 	\
+                src/modules/DateTimeModule.cpp 	\
                 src/displays/DisplayManager.cpp \
-                src/displays/NCursesDisplay.cpp \
-                src/utils/CPUUtils.cpp
+                src/displays/NCursesDisplay.cpp	\
+                src/utils/CPUUtils.cpp			\
+                src/Chart.cpp				
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
