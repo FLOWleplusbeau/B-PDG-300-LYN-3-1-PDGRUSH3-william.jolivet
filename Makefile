@@ -26,6 +26,8 @@ SRC			=	src/main.cpp 					\
 				src/modules/RAMModule.cpp 		\
 				src/modules/NetworkModule.cpp	\
 				src/modules/DateTimeModule.cpp	\
+				src/modules/SoundModule.cpp	\
+				src/displays/DisplayManager.cpp	\
 				src/displays/NCursesDisplay.cpp	\
 				src/utils/CPUUtils.cpp			\
 				src/Chart.cpp					\
