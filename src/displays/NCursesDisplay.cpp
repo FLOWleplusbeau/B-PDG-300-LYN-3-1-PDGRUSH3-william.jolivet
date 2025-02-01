@@ -55,9 +55,9 @@ namespace Krell {
     }
 
     void NCursesDisplay::draw(const std::vector<std::shared_ptr<IModule>>& modules) {
-        // clear();
-
+        clear();
         int currentY = 0;
+        std::vector<std::string> activeModuleNames;
         for (size_t i = 0; i < modules.size(); ++i) {
             if (_selectedModules[i]) {
                 auto moduleName = modules[i]->getName();
@@ -72,9 +72,9 @@ namespace Krell {
                 this->_windowManager->updateWindow(moduleName, currentY);
                 drawModule(modules[i], win);
                 currentY += height;
+                activeModuleNames.push_back(moduleName);
             }
         }
-
         drawMenu(modules);
     }
 
@@ -105,7 +105,9 @@ namespace Krell {
 
     void NCursesDisplay::drawMenu(const std::vector<std::shared_ptr<IModule>>& modules) {
         wclear(this->_menuWin);
+        wattron(this->_menuWin, COLOR_PAIR(ColorManager::BORDER_PAIR));
         box(this->_menuWin, 0, 0);
+        wattroff(this->_menuWin, COLOR_PAIR(ColorManager::BORDER_PAIR));
 
         for (int i = 0; i < static_cast<int>(modules.size()); ++i) {
             if (i == _currentSelection) {
@@ -121,8 +123,7 @@ namespace Krell {
     }
 
     void NCursesDisplay::handleEvents() {
-        int ch = getch();
-        switch (ch) {
+        switch (getch()) {
             case 'q':
                 cleanup();
                 exit(0);
