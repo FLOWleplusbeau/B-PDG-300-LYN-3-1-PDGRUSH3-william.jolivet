@@ -5,7 +5,7 @@
 ** Core
 */
 
-#include "Core.hpp"
+#include "../include/Core.hpp"
 #include <chrono>
 #include <thread>
 #include <stdexcept>
@@ -41,7 +41,7 @@ namespace Krell {
             auto end = std::chrono::steady_clock::now();
             auto duration = std::chrono::duration_cast<std::chrono::milliseconds>
                 (end - start).count();
-            
+
             if (duration < REFRESH_RATE) {
                 std::this_thread::sleep_for(
                     std::chrono::milliseconds(REFRESH_RATE - duration)
