@@ -5,7 +5,7 @@
 
 namespace Krell {
     TemperatureModule::TemperatureModule()
-        : AModule(true, "Temperature"), _temp(0)
+        : AModule(true, "Temperature"), _temp(0), _cpuTemp(0)
     {
         updateTemperatureInfo();
     }
@@ -40,10 +40,8 @@ namespace Krell {
     void TemperatureModule::updateCPUTemperature() {
         std::string command = "sensors | grep 'Package id 0' | awk '{print $4}' | tr -d '+'";
         FILE* pipe = popen(command.c_str(), "r");
-        if (!pipe) {
-            this->_cpuTemp = this->_temp;
+        if (!pipe)
             return;
-        }
         char buffer[128];
         std::string result = "";
         while (fgets(buffer, sizeof(buffer), pipe) != nullptr)
