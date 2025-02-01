@@ -14,6 +14,7 @@ OBJ_DIR = obj
 
 SRC         =   src/main.cpp \
                 src/Core.cpp \
+                src/Chart.cpp \
                 src/modules/AModule.cpp \
                 src/modules/SystemInfo.cpp \
                 src/modules/CPUModule.cpp \
@@ -21,7 +22,8 @@ SRC         =   src/main.cpp \
                 src/modules/NetworkModule.cpp \
                 src/modules/DateTimeModule.cpp \
                 src/displays/DisplayManager.cpp \
-                src/displays/NCursesDisplay.cpp
+                src/displays/NCursesDisplay.cpp \
+                src/utils/CPUUtils.cpp
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
@@ -29,7 +31,7 @@ DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp)
 
 LIBS = -lncurses -lpanel
 
-$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays)
+$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/utils)
 
 all: ${TARGET}
 

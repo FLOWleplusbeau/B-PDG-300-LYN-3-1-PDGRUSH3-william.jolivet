@@ -11,7 +11,6 @@
     #include "../IModule.hpp"
     #include <vector>
     #include <string>
-    #include <array>
 
 namespace Krell {
     class CPUModule : public IModule {
@@ -22,6 +21,7 @@ namespace Krell {
             void update() override;
             std::string getName() const override { return "CPU Module"; }
             std::vector<std::string> getRawData() const override;
+            std::vector<Chart> getCharts() override;
             bool isEnabled() const override { return _enabled; }
             void setEnabled(bool state) override { _enabled = state; }
 
@@ -29,7 +29,8 @@ namespace Krell {
 
         private:
             bool _enabled;
-            std::array<float, 16> _cpuUsageHistory;
+            std::vector<float> _cpuUsageHistory;
+            float _cpuUsage;
 
             void fetchCPUUsage();
     };
