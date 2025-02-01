@@ -20,7 +20,7 @@ namespace Krell {
     }
 
     void NCursesDisplay::init() {
-        if (_initialized) return;
+        if (this->_initialized) return;
 
         initscr();
         start_color();
@@ -29,19 +29,19 @@ namespace Krell {
         keypad(stdscr, TRUE);
         curs_set(0);
 
-        getmaxyx(stdscr, _maxY, _maxX);
+        getmaxyx(stdscr, this->_maxY, this->_maxX);
         ColorManager::initialize();
 
-        _initialized = true;
+        this->_initialized = true;
         refresh();
         timeout(0);
     }
 
     void NCursesDisplay::cleanup() {
-        if (!_initialized) return;
-        _windowManager->clear();
+        if (!this->_initialized) return;
+        this->_windowManager->clear();
         endwin();
-        _initialized = false;
+        this->_initialized = false;
     }
 
     void NCursesDisplay::refresh() {
@@ -57,13 +57,13 @@ namespace Krell {
             auto moduleName = module->getName();
             int height = calculateModuleHeight(module);
 
-            auto* win = _windowManager->getWindow(moduleName);
+            auto* win = this->_windowManager->getWindow(moduleName);
             if (!win) {
-                _windowManager->createWindow(moduleName, currentY, height, _maxX);
-                win = _windowManager->getWindow(moduleName);
+                this->_windowManager->createWindow(moduleName, currentY, height, this->_maxX);
+                win = this->_windowManager->getWindow(moduleName);
             }
 
-            _windowManager->updateWindow(moduleName, currentY);
+            this->_windowManager->updateWindow(moduleName, currentY);
             drawModule(module, win);
             currentY += height;
         }

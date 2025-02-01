@@ -11,7 +11,6 @@
 namespace Krell {
     void ChartDrawer::drawCharts(WINDOW* window, const std::shared_ptr<IModule>& module, int& currentY) {
         for (const auto& chart : module->getCharts()) {
-            // Draw chart title
             wattron(window, COLOR_PAIR(2) | A_BOLD);
             mvwprintw(window, currentY++, LEFT_MARGIN, "%s", chart.getTitle().c_str());
             wattroff(window, COLOR_PAIR(2) | A_BOLD);

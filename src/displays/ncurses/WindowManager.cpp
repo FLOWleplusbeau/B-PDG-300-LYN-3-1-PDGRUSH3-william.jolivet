@@ -17,51 +17,51 @@ namespace Krell {
     void WindowManager::createWindow(const std::string& name, int y, int height, int width) {
         WINDOW* win = newwin(height, width, y, 0);
         PANEL* panel = new_panel(win);
-        _windows[name] = {win, panel, y, height};
+        this->_windows[name] = {win, panel, y, height};
     }
 
     void WindowManager::destroyWindow(const std::string& name) {
-        auto it = _windows.find(name);
-        if (it != _windows.end()) {
+        auto it = this->_windows.find(name);
+        if (it != this->_windows.end()) {
             del_panel(it->second.panel);
             delwin(it->second.window);
-            _windows.erase(it);
+            this->_windows.erase(it);
         }
     }
 
     WindowManager::ModuleWindow* WindowManager::getWindow(const std::string& name) {
-        auto it = _windows.find(name);
-        return it != _windows.end() ? &it->second : nullptr;
+        auto it = this->_windows.find(name);
+        return it != this->_windows.end() ? &it->second : nullptr;
     }
 
     void WindowManager::updateWindow(const std::string& name, int y) {
-        auto it = _windows.find(name);
-        if (it != _windows.end()) {
+        auto it = this->_windows.find(name);
+        if (it != this->_windows.end()) {
             it->second.y = y;
             move_panel(it->second.panel, y, 0);
         }
     }
 
     void WindowManager::clear() {
-        for (auto& [name, win] : _windows) {
+        for (auto& [name, win] : this->_windows) {
             del_panel(win.panel);
             delwin(win.window);
         }
-        _windows.clear();
+        this->_windows.clear();
     }
 
     WindowManager::Iterator WindowManager::begin() {
-        return _windows.begin();
+        return this->_windows.begin();
     }
     WindowManager::Iterator WindowManager::end() {
-        return _windows.end();
+        return this->_windows.end();
     }
 
     WindowManager::ConstIterator WindowManager::begin() const {
-        return _windows.begin();
+        return this->_windows.begin();
     }
 
     WindowManager::ConstIterator WindowManager::end() const {
-        return _windows.end();
+        return this->_windows.end();
     }
 }
