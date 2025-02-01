@@ -33,15 +33,21 @@ namespace Krell {
         std::vector<std::string> data;
         data.push_back("Public IP Address: " + this->_publicIpAddress);
         data.push_back("Private IP Address: " + this->_ipAddress);
+        data.push_back("");
 
-        for (const auto& [interface, stats] : this->_networkStats) {
+        for (const auto& [interface, _] : this->_networkStats) {
             data.push_back("Interface: " + interface);
-            for (const auto& [key, value] : stats)
-                data.push_back(key + ": " + value);
+            data.push_back("Recus: " + getNetworkStat(interface, "RBytes") + "B (" + getNetworkStat(interface, "RPackets") + " packets)");
+            data.push_back(getNetworkStat(interface, "RDrops") + " drops, " + getNetworkStat(interface, "RErrors") + " error(s)");
+            data.push_back("Transmis: " + getNetworkStat(interface, "TBytes") + "B (" + getNetworkStat(interface, "TPackets") + " packets)");
+            data.push_back(getNetworkStat(interface, "TDrops") + " drops, " + getNetworkStat(interface, "TErrors") + " error(s)");
+            data.push_back("");
         }
 
         return data;
     }
+
+
 
     void NetworkModule::updateNetworkInfo()
     {
