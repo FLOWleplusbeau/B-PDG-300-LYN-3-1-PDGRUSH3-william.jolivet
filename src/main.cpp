@@ -12,6 +12,8 @@
 #include "../include/modules/CPUModule.hpp"
 #include "../include/modules/NetworkModule.hpp"
 #include "../include/displays/NCursesDisplay.hpp"
+#include "../include/modules/BatteryModule.hpp"
+
 #include <iostream>
 
 int main(void)
@@ -33,10 +35,16 @@ int main(void)
         dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
         core.addModule("datetime", dateTimeModule);
 
+
         auto ramModule = std::make_shared<Krell::RAMModule>();
         core.addModule("ram", ramModule);
 
+        auto battery = std::make_shared<Krell::BatteryModule>();
+        core.addModule("battery", battery);
+
         auto display = std::make_shared<Krell::NCursesDisplay>();
+        
+        
         core.setDisplay(display);
 
         core.disableModule("network");

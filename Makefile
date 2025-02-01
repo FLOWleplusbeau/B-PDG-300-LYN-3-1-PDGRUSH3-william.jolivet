@@ -11,6 +11,12 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 
 SRC_DIR = src
 OBJ_DIR = obj
+LIBS = -lncurses -lpanel
+
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+    LIBS += -framework IOKit -framework CoreFoundation
+endif
 
 SRC         =   src/main.cpp 					\
                 src/Core.cpp 					\
@@ -23,7 +29,8 @@ SRC         =   src/main.cpp 					\
                 src/displays/DisplayManager.cpp \
                 src/displays/NCursesDisplay.cpp	\
                 src/utils/CPUUtils.cpp			\
-                src/Chart.cpp				
+                src/Chart.cpp	\			
+                src/modules/BatteryModule.cpp
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
