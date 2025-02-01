@@ -33,7 +33,7 @@ namespace Krell {
         while (this->_running) {
             auto start = std::chrono::steady_clock::now();
 
-            updateModules();
+            this->updateModules();
             this->_currentDisplay->handleEvents();
             this->_currentDisplay->draw(getActiveModules());
             this->_currentDisplay->refresh();
