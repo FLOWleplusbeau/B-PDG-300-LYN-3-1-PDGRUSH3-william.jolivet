@@ -41,8 +41,8 @@ int main(void)
         auto battery = std::make_shared<Krell::BatteryModule>();
         core.addModule("battery", battery);
 
-        auto networkModule = std::make_shared<Krell::NetworkModule>();
-        core.addModule("network", networkModule);
+        //auto networkModule = std::make_shared<Krell::NetworkModule>();
+        //core.addModule("network", networkModule);
 
         // auto soundModule = std::make_shared<Krell::SoundModule>();
         // core.addModule("sound", soundModule);

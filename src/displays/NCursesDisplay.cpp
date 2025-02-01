@@ -5,10 +5,14 @@
 ** NCursesDisplay
 */
 
-#include "../../include/displays/ncurses/ChartDrawer.hpp"
+
 #include "../../include/displays/ncurses/ColorManager.hpp"
 #include "../../include/displays/ncurses/WindowManager.hpp"
 #include "../../include/displays/NCursesDisplay.hpp"
+#include "../../include/modules/RAMModule.hpp"
+#include "IModule.hpp"
+#include "displays/ncurses/AxisGraph.hpp"
+#include "displays/ncurses/LineGraph.hpp"
 
 namespace Krell {
     NCursesDisplay::NCursesDisplay()
@@ -75,6 +79,7 @@ namespace Krell {
         WINDOW* w = win->window;
         wclear(w);
 
+
         wattron(w, COLOR_PAIR(ColorManager::BORDER_PAIR));
         box(w, 0, 0);
         wattroff(w, COLOR_PAIR(ColorManager::BORDER_PAIR));
@@ -89,11 +94,12 @@ namespace Krell {
             mvwprintw(w, y++, 2, "%s", data.c_str());
         }
         wattroff(w, COLOR_PAIR(ColorManager::NORMAL_PAIR));
+        for (const auto& graph : module->getGraphics()) {
+            graph->draw(w, y);
+        }
 
-        ChartDrawer::drawCharts(w, module, y);
         wnoutrefresh(w);
     }
-
     void NCursesDisplay::handleEvents() {
         int ch = getch();
         if (ch == 'q') {
@@ -104,8 +110,15 @@ namespace Krell {
 
     int NCursesDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module) {
         int height = module->getRawData().size() + 2;
-        for (size_t i = 0; i < module->getCharts().size(); i++)
-            height += ChartDrawer::CHART_HEIGHT + 2;
+        
+        for (const auto& graph : module->getGraphics()) {
+            if (auto axisGraph = std::dynamic_pointer_cast<AxisGraph>(graph)) {
+                height += AxisGraph::getHeight() + 1;
+            }
+            if (auto lineGraph = std::dynamic_pointer_cast<LineGraph>(graph)) {
+                height += LineGraph::getHeight() + 1;
+            }
+        }
         return height;
     }
 }

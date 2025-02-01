@@ -10,7 +10,8 @@
 
     #include <string>
     #include <vector>
-    #include "displays/Chart.hpp"
+    #include "displays/IGraphics.hpp"
+    #include <memory>
 
 namespace Krell {
     class IModule {
@@ -20,7 +21,7 @@ namespace Krell {
             virtual void update() = 0;
             virtual std::string getName() const = 0;
             virtual std::vector<std::string> getRawData() const = 0;
-            virtual std::vector<Chart> getCharts() = 0;
+            virtual std::vector<std::shared_ptr<IGraphics>> getGraphics() = 0;
             virtual bool isEnabled() const = 0;
             virtual void setEnabled(bool state) = 0;
     };
