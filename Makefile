@@ -54,6 +54,7 @@ clean:
 fclean:	clean
 	@rm -f $(TARGET)
 
-re: fclean all
+re:
+	@make fclean && make
 
 .PHONY: all clean fclean re
