@@ -36,9 +36,8 @@ namespace Krell {
 
         for (const auto& [interface, stats] : this->_networkStats) {
             data.push_back("Interface: " + interface);
-            for (const auto& [key, value] : stats) {
+            for (const auto& [key, value] : stats)
                 data.push_back(key + ": " + value);
-            }
         }
 
         return data;
@@ -70,6 +69,16 @@ namespace Krell {
         }
         freeifaddrs(ifa);
     }
+
+    std::string NetworkModule::getNetworkStat(const std::string& interface, const std::string& key) const
+    {
+        if (this->_networkStats.find(interface) != this->_networkStats.end() &&
+            this->_networkStats.at(interface).find(key) != this->_networkStats.at(interface).end()) {
+            return (this->_networkStats.at(interface).at(key));
+        }
+        return "";
+    }
+
 
     void NetworkModule::updateNetworkStats()
     {
