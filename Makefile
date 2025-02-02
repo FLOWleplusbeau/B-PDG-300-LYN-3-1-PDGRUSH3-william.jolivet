@@ -5,65 +5,64 @@
 ## Makefile
 ##
 
-TARGET		=	MyGKrellm
-CXX			=	g++
-CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
+CXX    		=	g++
+CXXFLAGS	=	-Wall -Wextra -Werror -std=c++17
+INCLUDES	=	-I./include
 
-SRC_DIR = src
-OBJ_DIR = obj
-LIBS = -lsfml-graphics -lsfml-window -lsfml-system	\
-		-lncurses -lpanel -lcriterion
+NAME  	 	=	MyGKrellm
 
-UNAME_S := $(shell uname -s)
-ifeq ($(UNAME_S),Darwin)
-	LIBS += -framework CoreFoundation -framework IOKit
+SRC_DIR		=	src
+OBJ_DIR		=	obj
+
+LIBS		=	-lsfml-graphics -lsfml-window -lsfml-system \
+				-lncurses -lpanel -lcriterion
+
+ifeq ($(shell uname -s),Darwin)
+    LIBS    += -framework CoreFoundation -framework IOKit
 endif
 
-SRC			=	src/main.cpp 							\
-				src/Core.cpp 							\
-				src/modules/AModule.cpp 				\
-				src/modules/SystemInfo.cpp 				\
-				src/modules/CPUModule.cpp 				\
-				src/modules/RAMModule.cpp 				\
-				src/modules/NetworkModule.cpp			\
-				src/modules/DateTimeModule.cpp			\
-				src/modules/TemperatureModule.cpp		\
-				src/modules/SoundModule.cpp				\
-				src/displays/NCursesDisplay.cpp			\
-				src/displays/SFMLDisplay.cpp			\
-				src/displays/ncurses/ColorManager.cpp	\
-				src/displays/ncurses/WindowManager.cpp	\
-				src/utils/CPUUtils.cpp					\
-				src/modules/BatteryModule.cpp 			\
-				src/displays/AGraphics.cpp				\
-				src/displays/ncurses/AxisGraph.cpp		\
-				src/displays/ncurses/LineGraph.cpp		\
-				src/displays/sfml/SFMLAxisGraph.cpp		\
-				src/displays/sfml/SFMLLineGraph.cpp		\
+SRCS	=	main.cpp \
+			Core.cpp \
+			modules/AModule.cpp \
+			modules/SystemInfo.cpp \
+			modules/CPUModule.cpp \
+			modules/RAMModule.cpp \
+			modules/NetworkModule.cpp \
+			modulesDateTimeModule.cpp \
+			modules/TemperatureModule.cpp \
+			modules/SoundModule.cpp \
+			modules/BatteryModule.cpp \
+			displays/NCursesDisplay.cpp \
+			displays/SFMLDisplay.cpp \
+			displays/AGraphics.cpp \
+			displays/ncurses/ColorManager.cpp \
+			displays/ncurses/WindowManager.cpp \
+			displays/ncurses/AxisGraph.cpp \
+			displays/ncurses/LineGraph.cpp \
+			displays/sfml/SFMLAxisGraph.cpp \
+			displays/sfml/SFMLLineGraph.cpp \
+			utils/CPUUtils.cpp
 
+OBJS	=	$(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 
-OBJ = 	$(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+DEPS	=	$(shell find include -name '*.hpp')
 
-DEPS = 	$(wildcard include/*.hpp) $(wildcard include/*/*.hpp) \
-	   	$(wildcard include/*/*/*.hpp)
+DIRS	=	$(sort $(dir $(OBJS)))
+$(shell mkdir -p $(DIRS))
 
-$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays      \
-$(OBJ_DIR)/displays/sfml $(OBJ_DIR)/displays/ncurses $(OBJ_DIR)/utils)
+all: $(NAME)
 
-all: ${TARGET}
-
-$(TARGET): $(OBJ)
-	$(CXX) $(OBJ) -o $(TARGET) $(CXXFLAGS) $(LIBS)
-
+$(NAME): $(OBJS)
+	$(CXX) $(OBJS) -o $(NAME) $(LIBS)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(DEPS)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	@rm -rf $(OBJ_DIR)
+	$(RM) -r $(OBJ_DIR)
 
-fclean:	clean
-	@rm -f $(TARGET)
+fclean: clean
+	$(RM) $(NAME)
 
 re:
 	@make fclean && make
