@@ -22,7 +22,7 @@ namespace Krell {
         fetchCPUUsage();
 
         this->_cpuUsageHistory.push_back(this->_cpuUsage);
-        if (this->_cpuUsageHistory.size() > 32) {
+        if (this->_cpuUsageHistory.size() > 50) {
            this-> _cpuUsageHistory.erase(this->_cpuUsageHistory.begin());
         }
         if (!this->_graphics.empty()) {
