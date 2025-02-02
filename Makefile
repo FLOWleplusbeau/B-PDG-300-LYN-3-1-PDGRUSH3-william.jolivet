@@ -28,7 +28,7 @@ SRCS	=	main.cpp \
 			modules/CPUModule.cpp \
 			modules/RAMModule.cpp \
 			modules/NetworkModule.cpp \
-			modulesDateTimeModule.cpp \
+			modules/DateTimeModule.cpp \
 			modules/TemperatureModule.cpp \
 			modules/SoundModule.cpp \
 			modules/BatteryModule.cpp \
