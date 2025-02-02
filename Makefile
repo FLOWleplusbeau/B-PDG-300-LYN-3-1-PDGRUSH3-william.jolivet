@@ -30,8 +30,6 @@ SRC			=	src/main.cpp 							\
 				src/modules/SoundModule.cpp				\
 				src/displays/NCursesDisplay.cpp			\
 				src/displays/SFMLDisplay.cpp			\
-				src/displays/Chart.cpp					\
-				src/displays/ncurses/ChartDrawer.cpp	\
 				src/displays/ncurses/ColorManager.cpp	\
 				src/displays/ncurses/WindowManager.cpp	\
 				src/utils/CPUUtils.cpp					\
