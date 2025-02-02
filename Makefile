@@ -11,7 +11,8 @@ CXXFLAGS    =  -Wall -Wextra -Werror -std=c++17 -I./include
 
 SRC_DIR = src
 OBJ_DIR = obj
-LIBS = -lsfml-graphics -lsfml-window -lsfml-system -lncurses -lpanel -lcriterion
+LIBS = -lsfml-graphics -lsfml-window -lsfml-system	\
+		-lncurses -lpanel -lcriterion
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -41,11 +42,13 @@ SRC			=	src/main.cpp 							\
 				src/displays/sfml/SFMLLineGraph.cpp		\
 
 
-OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+OBJ = 	$(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
-DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp) $(wildcard include/*/*/*.hpp)
+DEPS = 	$(wildcard include/*.hpp) $(wildcard include/*/*.hpp) \
+	   	$(wildcard include/*/*/*.hpp)
 
-$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/displays/sfml $(OBJ_DIR)/displays/ncurses $(OBJ_DIR)/utils)
+$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays      \
+$(OBJ_DIR)/displays/sfml $(OBJ_DIR)/displays/ncurses $(OBJ_DIR)/utils)
 
 all: ${TARGET}
 

@@ -1,4 +1,5 @@
 #include "../../include/modules/TemperatureModule.hpp"
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -53,8 +54,17 @@ namespace Krell {
     std::vector<std::string> TemperatureModule::getRawData() const
     {
         std::vector<std::string> data;
-        data.push_back("Global Temperature: " + std::to_string(this->_temp) + "°C");
-        data.push_back("CPU Temperature: " + std::to_string(this->_cpuTemp) + "°C");
+
+        std::ostringstream tempStream;
+        tempStream.precision(2);
+        tempStream << std::fixed << this->_temp;
+        data.push_back("Global Temperature: " + tempStream.str() + " C");
+
+        std::ostringstream cpuTempStream;
+        cpuTempStream.precision(2);
+        cpuTempStream << std::fixed << this->_cpuTemp;
+        data.push_back("CPU Temperature: " + cpuTempStream.str() + " C");
+
         return data;
     }
 
