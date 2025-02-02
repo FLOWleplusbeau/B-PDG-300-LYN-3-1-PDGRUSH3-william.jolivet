@@ -23,7 +23,6 @@ namespace Krell {
             int getVolume() const;
             std::string getDevice() const;
 
-        protected:
         private:
             int _volume;
             std::string _device;

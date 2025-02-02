@@ -6,14 +6,14 @@
 */
 
 #include "../../include/modules/RAMModule.hpp"
-#include "displays/ncurses/LineGraph.hpp"
+#include "../../include/displays/ncurses/LineGraph.hpp"
 #include <fstream>
 
 namespace Krell {
     RAMModule::RAMModule() : AModule(true, "RAM Usage")
     {
         auto graph = std::make_shared<LineGraph>("RAM Usage");
-        _graphics.push_back(graph);
+        this->_graphics.push_back(graph);
     }
 
     RAMModule::~RAMModule()
@@ -48,15 +48,15 @@ namespace Krell {
         }
 
         float usedRam = 100.0f * (1.0f - (float)_available / (float)_total);
-        _ramUsageHistory.push_back(usedRam);
-        if (_ramUsageHistory.size() > 32) {
-            _ramUsageHistory.erase(_ramUsageHistory.begin());
+        this->_ramUsageHistory.push_back(usedRam);
+        if (this->_ramUsageHistory.size() > 32) {
+            this->_ramUsageHistory.erase(this->_ramUsageHistory.begin());
         }
 
         if (!_graphics.empty()) {
-            _graphics[0]->setTitle("RAM Usage: " + 
-                std::to_string(static_cast<int>(_ramUsageHistory.back())) + "%");
-            _graphics[0]->updateData(_ramUsageHistory);
+            this->_graphics[0]->setTitle("RAM Usage: " +
+                std::to_string(static_cast<int>(this->_ramUsageHistory.back())) + "%");
+            this->_graphics[0]->updateData(this->_ramUsageHistory);
         }
     }
 

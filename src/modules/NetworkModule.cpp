@@ -8,7 +8,6 @@
 #include "../../include/modules/NetworkModule.hpp"
 #include <fstream>
 #include <iostream>
-#include <limits>
 #include <sstream>
 
 namespace Krell {

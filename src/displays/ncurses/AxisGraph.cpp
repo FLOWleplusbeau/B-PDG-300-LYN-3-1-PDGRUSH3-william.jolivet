@@ -5,7 +5,8 @@
 ** AxisGraph
 */
 
-#include "displays/ncurses/AxisGraph.hpp"
+#include "../../../include/displays/ncurses/AxisGraph.hpp"
+#include <algorithm>
 
 namespace Krell {
     AxisGraph::AxisGraph(const std::string& title) : AGraphics(GraphType::AXIS) {
@@ -14,7 +15,7 @@ namespace Krell {
 
     void AxisGraph::draw(WINDOW* window, int& currentY) const {
         drawTitle(window, currentY);
-        
+
         if (data.empty()) return;
 
         float maxVal = *std::max_element(data.begin(), data.end());
@@ -50,4 +51,3 @@ namespace Krell {
         wattroff(window, COLOR_PAIR(2) | A_BOLD);
     }
 }
-

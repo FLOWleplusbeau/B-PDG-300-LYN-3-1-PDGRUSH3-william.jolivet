@@ -75,13 +75,11 @@ namespace Krell {
 
             #ifdef __APPLE__
                 this->_osName = "macOS";
-                // Pour plus de détails sur la version de macOS
                 FILE* stream = popen("sw_vers -productVersion", "r");
                 if (stream) {
                     char buffer[256];
                     if (fgets(buffer, sizeof(buffer), stream) != nullptr) {
                         this->_kernelVersion = buffer;
-                        // Enlever le newline à la fin si présent
                         if (!this->_kernelVersion.empty() && this->_kernelVersion.back() == '\n') {
                             this->_kernelVersion.pop_back();
                         }
@@ -89,7 +87,6 @@ namespace Krell {
                     pclose(stream);
                 }
 
-                // Détection du type de processeur (Intel/ARM)
                 #ifdef __arm64__
                     this->_osName += " (Apple Silicon)";
                 #else

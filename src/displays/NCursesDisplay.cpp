@@ -6,12 +6,11 @@
 */
 
 
-#include "IModule.hpp"
+#include "../../include/IModule.hpp"
 #include "../../include/displays/NCursesDisplay.hpp"
 #include "../../include/displays/ncurses/AxisGraph.hpp"
 #include "../../include/displays/ncurses/LineGraph.hpp"
 #include "../../include/displays/ncurses/ColorManager.hpp"
-#include <iostream>
 
 
 namespace Krell {
@@ -154,7 +153,7 @@ namespace Krell {
 
     int NCursesDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module) {
         int height = module->getRawData().size() + 2;
-        
+
         for (const auto& graph : module->getGraphics()) {
             if (auto axisGraph = std::dynamic_pointer_cast<AxisGraph>(graph)) {
                 height += AxisGraph::HEIGHT + 1;

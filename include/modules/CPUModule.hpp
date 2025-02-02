@@ -8,8 +8,7 @@
 #ifndef CPUMODULE_HPP_
     #define CPUMODULE_HPP_
 
-    #include "AModule.hpp"
-    #include "displays/ncurses/AxisGraph.hpp"
+    #include "../AModule.hpp"
     #include <vector>
     #include <string>
 

@@ -26,7 +26,6 @@ namespace Krell {
             std::string getNetworkStat(const std::string& interface, const std::string& key) const;
             std::vector<std::string> getRawData() const override;
 
-        protected:
         private:
             std::string _ipAddress;
             std::string _publicIpAddress;

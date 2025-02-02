@@ -7,8 +7,6 @@
 
 #include "../../include/modules/SoundModule.hpp"
 #include <cstdlib>
-#include <iostream>
-#include <sstream>
 
 namespace Krell {
     SoundModule::SoundModule()
@@ -39,14 +37,14 @@ namespace Krell {
         pclose(pipe);
 
         result.pop_back();
-        _volume = std::stoi(result);
+        this->_volume = std::stoi(result);
     }
 
     std::vector<std::string> SoundModule::getRawData() const
     {
         std::vector<std::string> data;
         data.push_back("Device: " + _device);
-        data.push_back("Volume: " + std::to_string(_volume) + "%");
+        data.push_back("Volume: " + std::to_string(this->_volume) + "%");
         return data;
     }
 

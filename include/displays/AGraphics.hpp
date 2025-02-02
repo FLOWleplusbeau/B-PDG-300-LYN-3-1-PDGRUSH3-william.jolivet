@@ -9,7 +9,6 @@
     #define AGRAPHICS_HPP_
     #include <vector>
     #include <string>
-    #include <algorithm>
     #include <ncurses.h>
 
 namespace Krell {
@@ -30,7 +29,7 @@ namespace Krell {
             AGraphics(GraphType type);
             virtual ~AGraphics() = default;
             virtual void draw(WINDOW* window, int& currentY) const = 0;
-            
+
             void setTitle(const std::string& title);
             void updateData(const std::vector<float>& newData);
 

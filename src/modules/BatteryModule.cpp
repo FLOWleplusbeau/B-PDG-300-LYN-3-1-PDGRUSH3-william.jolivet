@@ -5,10 +5,10 @@
 ** BatteryModule
 */
 
-#include "modules/BatteryModule.hpp"
-#include <iostream>
-#include "displays/ncurses/LineGraph.hpp"
+#include "../../include/modules/BatteryModule.hpp"
+#include "../../include/displays/ncurses/LineGraph.hpp"
 #include <fstream>
+#include <iostream>
 
 #ifdef __APPLE__
 #include <CoreFoundation/CoreFoundation.h>
@@ -30,47 +30,47 @@ Krell::BatteryModule::BatteryModule() : AModule("Battery")
     for (const auto& path : possiblePaths) {
         std::ifstream test(path + "status");
         if (test.good()) {
-            _basepath = path;
+            this->_basepath = path;
             break;
         }
     }
-    if (_basepath.empty()) {
-        _hadbattery = false;
+    if (this->_basepath.empty()) {
+        this->_hadbattery = false;
         return;
     }
     #elif defined(__APPLE__)
     CFTypeRef powerInfo = IOPSCopyPowerSourcesInfo();
     CFArrayRef powerSourcesList = IOPSCopyPowerSourcesList(powerInfo);
-    _hadbattery = powerSourcesList && CFArrayGetCount(powerSourcesList) > 0;
+    this->_hadbattery = powerSourcesList && CFArrayGetCount(powerSourcesList) > 0;
 
     if (powerInfo) CFRelease(powerInfo);
     if (powerSourcesList) CFRelease(powerSourcesList);
     #endif
-    _capacity = 0;
-    _current = 0.0;
-    _voltage = 0.0;
-    _status = "Unknown";
-    _hadbattery = true;
+    this->_capacity = 0;
+    this->_current = 0.0;
+    this->_voltage = 0.0;
+    this->_status = "Unknown";
+    this->_hadbattery = true;
 }
 
 Krell::BatteryModule::~BatteryModule() = default;
 
 void Krell::BatteryModule::update()
 {
-    if (!_hadbattery)
+    if (!this->_hadbattery)
         return;
     getCapacity();
     getStatus();
     getCurrent();
     getVoltage();
-    _batterylvlHistory.push_back(_capacity);
-    if (_batterylvlHistory.size() > 32) {
-        _batterylvlHistory.erase(_batterylvlHistory.begin());
+    this->_batterylvlHistory.push_back(this->_capacity);
+    if (this->_batterylvlHistory.size() > 32) {
+        this->_batterylvlHistory.erase(this->_batterylvlHistory.begin());
     }
-    if (!_graphics.empty()) {
-        _graphics[0]->setTitle("Battery level: " + 
-            std::to_string(static_cast<int>(_capacity)) + "%");
-        _graphics[0]->updateData(_batterylvlHistory);
+    if (!this->_graphics.empty()) {
+        this->_graphics[0]->setTitle("Battery level: " +
+            std::to_string(static_cast<int>(this->_capacity)) + "%");
+        this->_graphics[0]->updateData(this->_batterylvlHistory);
     }
 
 }
@@ -78,21 +78,21 @@ void Krell::BatteryModule::update()
 std::vector<std::string> Krell::BatteryModule::getRawData() const
 {
     std::vector<std::string> data;
-    
-    if (!_hadbattery) {
+
+    if (!this->_hadbattery) {
         data.push_back("No battery detected on this device !\n");
         return data;
     }
-    data.push_back("Capacity: " + std::to_string(_capacity) + "%");
-    data.push_back("Status: " + _status);
-    data.push_back("Current: " + std::to_string(_current) + "A");
-    data.push_back("Voltage: " + std::to_string(_voltage) + "V");
+    data.push_back("Capacity: " + std::to_string(this->_capacity) + "%");
+    data.push_back("Status: " + this->_status);
+    data.push_back("Current: " + std::to_string(this->_current) + "A");
+    data.push_back("Voltage: " + std::to_string(this->_voltage) + "V");
     return data;
 }
 
 int Krell::BatteryModule::readIntFromFile(const std::string& filename)
 {
-    std::ifstream file(_basepath + filename);
+    std::ifstream file(this->_basepath + filename);
     int value;
 
     if (file >> value) {
@@ -115,12 +115,12 @@ std::string Krell::BatteryModule::readStringFromFile(const std::string& filename
 int Krell::BatteryModule::getCapacity()
 {
     #ifdef __linux__
-    _capacity = readIntFromFile("capacity");
-    if (_capacity == 0) {
+    this->_capacity = readIntFromFile("capacity");
+    if (this->_capacity == 0) {
         int charge_full = readIntFromFile("charge_full");
         int charge_now = readIntFromFile("charge_now");
         if (charge_full > 0) {
-            _capacity = (charge_now * 100) / charge_full;
+            this->_capacity = (charge_now * 100) / charge_full;
         }
     }
     #elif defined(__APPLE__)
@@ -144,13 +144,13 @@ int Krell::BatteryModule::getCapacity()
     if (powerSourcesList)
         CFRelease(powerSourcesList);
     #endif
-    return (_capacity);
+    return (this->_capacity);
 }
 
 std::string Krell::BatteryModule::getStatus()
 {
     #ifdef __linux__
-    _status = readStringFromFile("status");
+    this->_status = readStringFromFile("status");
     #elif defined(__APPLE__)
        CFTypeRef powerInfo = IOPSCopyPowerSourcesInfo();
     CFArrayRef powerSourcesList = IOPSCopyPowerSourcesList(powerInfo);
@@ -165,9 +165,9 @@ std::string Krell::BatteryModule::getStatus()
         CFStringRef powerState = (CFStringRef)CFDictionaryGetValue(powerSource, CFSTR(kIOPSPowerSourceStateKey));
         if (powerState) {
             if (CFEqual(powerState, CFSTR(kIOPSACPowerValue))) {
-                _status = "Charging";
+                this->_status = "Charging";
             } else if (CFEqual(powerState, CFSTR(kIOPSBatteryPowerValue))) {
-                _status = "Discharging";
+                this->_status = "Discharging";
             }
         }
     }
@@ -176,7 +176,7 @@ std::string Krell::BatteryModule::getStatus()
     if (powerSourcesList)
         CFRelease(powerSourcesList);
     #endif
-    return (_status);
+    return (this->_status);
 }
 
 double  Krell::BatteryModule::getCurrent()
@@ -186,9 +186,9 @@ double  Krell::BatteryModule::getCurrent()
     if (current == 0) {
         current = readIntFromFile("power_now");
     }
-    _current = current / 1000000.0;
+    this->_current = current / 1000000.0;
     #endif
-    return (_current);
+    return (this->_current);
 }
 
 double  Krell::BatteryModule::getVoltage()
@@ -198,7 +198,7 @@ double  Krell::BatteryModule::getVoltage()
     if (voltage == 0) {
         voltage = readIntFromFile("voltage");
     }
-    _voltage = voltage / 1000000.0;
+    this->_voltage = voltage / 1000000.0;
     #endif
-    return (_voltage);
+    return (this->_voltage);
 }

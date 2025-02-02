@@ -16,15 +16,15 @@ namespace Krell {
     class DateTimeModule : public AModule {
         public:
             enum class TimeFormat {
-                H24,    // 24-hour format
-                H12     // 12-hour format
+                H24,
+                H12
             };
 
             enum class DateFormat {
-                ISO,            // YYYY-MM-DD
-                EUROPEAN,       // DD/MM/YYYY
-                AMERICAN,       // MM/DD/YYYY
-                FULL_TEXT       // Monday, January 1st 2024
+                ISO,
+                EUROPEAN,
+                AMERICAN,
+                FULL_TEXT
             };
 
             DateTimeModule();

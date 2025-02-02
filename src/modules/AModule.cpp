@@ -40,7 +40,7 @@ namespace Krell {
 
     std::vector<std::shared_ptr<AGraphics>> AModule::getGraphics()
     {
-        return _graphics;
+        return this->_graphics;
     }
 
     bool AModule::isEnabled() const

@@ -23,7 +23,6 @@ namespace Krell {
             float getTemp() const;
             double getCPUtemp() const;
 
-        protected:
         private:
             float _temp;
             double _cpuTemp;

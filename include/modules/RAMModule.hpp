@@ -8,7 +8,7 @@
 #ifndef RAMMODULE_HPP_
     #define RAMMODULE_HPP_
 
-#include "AModule.hpp"
+#include "../AModule.hpp"
 #include <cstddef>
 
 namespace Krell {
@@ -19,7 +19,7 @@ namespace Krell {
 
             void update() override;
             std::vector<std::string> getRawData() const override;
-            
+
             size_t getTotal() const;
             size_t getFree() const;
             size_t getAvailable() const;

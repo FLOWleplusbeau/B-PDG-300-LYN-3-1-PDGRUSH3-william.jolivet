@@ -11,6 +11,7 @@
 #include "../Core.hpp"
 #include "../IDisplay.hpp"
 #include <SFML/Graphics.hpp>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -40,7 +41,7 @@ namespace Krell {
 
             sf::RectangleShape _menuBackground;
             std::vector<sf::Text> _menuItems;
-            
+
             struct ModuleView {
                 sf::RectangleShape background;
                 sf::Text title;
@@ -58,7 +59,7 @@ namespace Krell {
             void drawModules();
             void handleMouseEvents(const sf::Event& event);
             void handleKeyboardEvents(const sf::Event& event, Core* core);
-            
+
             int calculateModuleHeight(const std::shared_ptr<IModule>& module);
             void updateModuleLayout();
     };

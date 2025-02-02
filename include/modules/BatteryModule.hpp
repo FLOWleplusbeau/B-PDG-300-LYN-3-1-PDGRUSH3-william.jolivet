@@ -18,7 +18,6 @@ namespace Krell {
             void update() override;
             std::vector<std::string> getRawData() const override;
 
-        protected:
         private:
             int             _capacity;
             std::string     _status;
