@@ -46,7 +46,6 @@ namespace Krell {
         std::string result = "";
         while (fgets(buffer, sizeof(buffer), pipe) != nullptr)
             result += buffer;
-        std::cout << result << std::endl;
         pclose(pipe);
         this->_cpuTemp = std::stod(result);
     }

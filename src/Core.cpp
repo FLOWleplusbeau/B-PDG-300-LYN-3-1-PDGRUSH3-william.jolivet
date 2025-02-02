@@ -6,6 +6,14 @@
 */
 
 #include "../include/Core.hpp"
+#include "../include/modules/SystemInfo.hpp"
+#include "../include/modules/DateTimeModule.hpp"
+#include "../include/modules/RAMModule.hpp"
+#include "../include/modules/CPUModule.hpp"
+#include "../include/modules/NetworkModule.hpp"
+#include "../include/modules/SoundModule.hpp"
+#include "../include/modules/TemperatureModule.hpp"
+#include "../include/modules/BatteryModule.hpp"
 #include <chrono>
 #include <thread>
 #include <stdexcept>
@@ -68,6 +76,35 @@ namespace Krell {
         if (this->_modules.find(name) != this->_modules.end())
             throw std::runtime_error("Module already exists: " + name);
         this->_modules[name] = module;
+    }
+
+    void Core::addDefaultModules()
+    {
+        auto sysInfo = std::make_shared<Krell::SystemInfo>();
+        this->addModule("sysinfo", sysInfo);
+
+        auto cpuInfo = std::make_shared<Krell::CPUModule>();
+        this->addModule("cpuinfo", cpuInfo);
+
+        auto dateTimeModule = std::make_shared<Krell::DateTimeModule>();
+        dateTimeModule->setTimeFormat(Krell::DateTimeModule::TimeFormat::H24);
+        dateTimeModule->setDateFormat(Krell::DateTimeModule::DateFormat::FULL_TEXT);
+        this->addModule("datetime", dateTimeModule);
+
+        auto ramModule = std::make_shared<Krell::RAMModule>();
+        this->addModule("ram", ramModule);
+
+        auto battery = std::make_shared<Krell::BatteryModule>();
+        this->addModule("battery", battery);
+
+        // auto network = std::make_shared<Krell::NetworkModule>();
+        // this->addModule("network", network);
+
+        // auto sound = std::make_shared<Krell::SoundModule>();
+        // this->addModule("sound", sound);
+
+        // auto temperature = std::make_shared<Krell::TemperatureModule>();
+        // this->addModule("temperature", temperature);
     }
 
     void Core::removeModule(const std::string& name)

@@ -29,6 +29,7 @@ namespace Krell {
         void stop();
         bool isRunning() const;
 
+        void addDefaultModules();
         void addModule(const std::string& name, std::shared_ptr<IModule> module);
         void removeModule(const std::string& name);
         void enableModule(const std::string& name);
