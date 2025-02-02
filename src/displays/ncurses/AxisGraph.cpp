@@ -8,7 +8,7 @@
 #include "displays/ncurses/AxisGraph.hpp"
 
 namespace Krell {
-    AxisGraph::AxisGraph(const std::string& title) {
+    AxisGraph::AxisGraph(const std::string& title) : AGraphics(GraphType::AXIS) {
         this->title = title;
     }
 

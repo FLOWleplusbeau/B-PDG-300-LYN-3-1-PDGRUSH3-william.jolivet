@@ -13,19 +13,31 @@
     #include <ncurses.h>
 
 namespace Krell {
+    enum class GraphType {
+        LINE,
+        AXIS
+    };
+
     class AGraphics {
         protected:
             std::string title;
             std::vector<float> data;
+            GraphType const _type;
             static constexpr int MARGIN = 2;
             static constexpr int WIDTH = 50;
 
         public:
+            AGraphics(GraphType type);
             virtual ~AGraphics() = default;
             virtual void draw(WINDOW* window, int& currentY) const = 0;
             
             void setTitle(const std::string& title);
             void updateData(const std::vector<float>& newData);
+
+            std::string getTitle() const;
+            std::vector<float> getData() const;
+            GraphType getType() const;
+
     };
 }
 

@@ -45,7 +45,7 @@ namespace Krell {
                 sf::RectangleShape background;
                 sf::Text title;
                 std::vector<sf::Text> content;
-                std::vector<sf::RectangleShape> charts;
+                std::vector<std::function<void(sf::RenderWindow&)>> graphs;
             };
             std::vector<ModuleView> _moduleViews;
 

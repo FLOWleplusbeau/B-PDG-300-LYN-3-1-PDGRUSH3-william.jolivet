@@ -19,7 +19,7 @@
 
 #include <iostream>
 
-int main(void)
+int main(int ac, char **av)
 {
     try {
         Krell::Core core;
@@ -50,7 +50,14 @@ int main(void)
         // auto temperatureModule = std::make_shared<Krell::TemperatureModule>();
         // core.addModule("temperature", temperatureModule);
 
-        auto display = std::make_shared<Krell::NCursesDisplay>();
+        std::shared_ptr<Krell::IDisplay> display;
+
+        if (ac == 2 && std::string(av[1]) == "--sfml") {
+            display = std::make_shared<Krell::SFMLDisplay>();
+        } else {
+            display = std::make_shared<Krell::NCursesDisplay>();
+        }
+
         core.setDisplay(display);
         core.init();
         core.run();

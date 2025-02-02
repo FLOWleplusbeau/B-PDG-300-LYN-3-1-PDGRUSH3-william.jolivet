@@ -25,7 +25,7 @@ namespace Krell {
             _cpuUsageHistory.erase(_cpuUsageHistory.begin());
         }
         if (!_graphics.empty()) {
-            _graphics[0]->setTitle("CPU Usage History " + 
+            _graphics[0]->setTitle("CPU Usage History " +
                 std::to_string(_cpuUsageHistory.back()) + "%");
             _graphics[0]->updateData(_cpuUsageHistory);
         }

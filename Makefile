@@ -39,13 +39,15 @@ SRC			=	src/main.cpp 							\
 				src/displays/AGraphics.cpp				\
 				src/displays/ncurses/AxisGraph.cpp		\
 				src/displays/ncurses/LineGraph.cpp		\
+				src/displays/sfml/SFMLAxisGraph.cpp		\
+				src/displays/sfml/SFMLLineGraph.cpp		\
 
 
 OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 DEPS = $(wildcard include/*.hpp) $(wildcard include/*/*.hpp) $(wildcard include/*/*/*.hpp)
 
-$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/displays/ncurses $(OBJ_DIR)/utils)
+$(shell mkdir -p $(OBJ_DIR) $(OBJ_DIR)/modules $(OBJ_DIR)/displays $(OBJ_DIR)/displays/sfml $(OBJ_DIR)/displays/ncurses $(OBJ_DIR)/utils)
 
 all: ${TARGET}
 

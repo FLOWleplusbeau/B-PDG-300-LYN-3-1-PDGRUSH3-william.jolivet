@@ -8,6 +8,10 @@
 #include "displays/ncurses/LineGraph.hpp"
 
 namespace Krell {
+    LineGraph::LineGraph(const std::string& title) : AGraphics(GraphType::LINE) {
+        this->title = title;
+    }
+
     void LineGraph::draw(WINDOW* window, int& currentY) const {
         drawTitle(window, currentY);
         
@@ -38,9 +42,5 @@ namespace Krell {
         wattron(window, COLOR_PAIR(2) | A_BOLD);
         mvwprintw(window, currentY++, MARGIN, "%s", title.c_str());
         wattroff(window, COLOR_PAIR(2) | A_BOLD);
-    }
-
-    LineGraph::LineGraph(const std::string& title) {
-        this->title = title;
     }
 }

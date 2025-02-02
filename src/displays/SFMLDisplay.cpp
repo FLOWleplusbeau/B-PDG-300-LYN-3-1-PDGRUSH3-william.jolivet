@@ -6,6 +6,8 @@
 */
 
 #include "../../include/displays/SFMLDisplay.hpp"
+#include "../../include/displays/sfml/SFMLAxisGraph.hpp"
+#include "../../include/displays/sfml/SFMLLineGraph.hpp"
 #include <iostream>
 
 namespace Krell {
@@ -23,10 +25,10 @@ namespace Krell {
 
         initializeWindow();
         loadResources();
-        
+
         this->_selectedModules.resize(core->getActiveModules().size(), true);
         this->_moduleViews.resize(core->getActiveModules().size());
-        
+
         this->_menuBackground.setSize(sf::Vector2f(MENU_WIDTH, WINDOW_HEIGHT));
         this->_menuBackground.setPosition(WINDOW_WIDTH - MENU_WIDTH, 0);
         this->_menuBackground.setFillColor(sf::Color(40, 44, 52));
@@ -34,6 +36,21 @@ namespace Krell {
         this->_menuBackground.setOutlineThickness(2.f);
 
         updateMenuItems(core->getActiveModules());
+
+        for (size_t i = 0; i < core->getActiveModules().size(); ++i) {
+            if (_selectedModules[i]) {
+                auto graphics = core->getActiveModules()[i]->getGraphics();
+                for (const auto& graphic : graphics) {
+                    SFMLLineGraph lineGraph(core->getActiveModules()[i]->getName());
+                    lineGraph.setData(graphic->getData());
+                    lineGraph.draw(*_window, sf::Vector2f(10, 10 + i * 150), sf::Vector2f(300, 100));
+
+                    SFMLAxisGraph axisGraph(core->getActiveModules()[i]->getName());
+                    axisGraph.setData(graphic->getData());
+                    axisGraph.draw(*_window, sf::Vector2f(320, 10 + i * 150), sf::Vector2f(300, 100));
+                }
+            }
+        }
 
         this->_initialized = true;
     }
@@ -135,6 +152,26 @@ namespace Krell {
                 contentY += 20;
             }
 
+            auto graphics = module->getGraphics();
+            for (const auto& graphic : graphics) {
+                if (graphic == nullptr) continue;
+                if (graphic->getType() == GraphType::AXIS) {
+                    SFMLLineGraph lineGraph(module->getName());
+                    lineGraph.setData(graphic->getData());
+                    moduleView.graphs.push_back([=](sf::RenderWindow& window) {
+                        lineGraph.draw(window, sf::Vector2f(MODULE_MARGIN * 2, contentY), sf::Vector2f(contentWidth - MODULE_MARGIN * 2, 100));
+                    });
+                    contentY += 110;
+                } else if (graphic->getType() == GraphType::LINE) {
+                    SFMLAxisGraph axisGraph(module->getName());
+                    axisGraph.setData(graphic->getData());
+                    moduleView.graphs.push_back([=](sf::RenderWindow& window) {
+                        axisGraph.draw(window, sf::Vector2f(MODULE_MARGIN * 2, contentY), sf::Vector2f(contentWidth - MODULE_MARGIN * 2, 100));
+                    });
+                    contentY += 110;
+                }
+            }
+
             this->_moduleViews.push_back(moduleView);
             currentY += calculateModuleHeight(module) + MODULE_MARGIN;
         }
@@ -185,6 +222,9 @@ namespace Krell {
             this->_window->draw(moduleView.title);
             for (const auto& content : moduleView.content) {
                 this->_window->draw(content);
+            }
+            for (const auto& drawGraph : moduleView.graphs) {
+                drawGraph(*this->_window);
             }
         }
     }
@@ -244,12 +284,8 @@ namespace Krell {
 
     int SFMLDisplay::calculateModuleHeight(const std::shared_ptr<IModule>& module) {
         int height = (module->getRawData().size() * 20) + (MODULE_MARGIN * 3) + 24;
-        
-        const auto& charts = module->getGraphics();
-        if (!charts.empty()) {
-            // height += charts.size() * (CHART_HEIGHT + CHART_MARGIN + 20);
-        }
-        
+        auto graphics = module->getGraphics();
+        height += graphics.size() * 110;
         return height;
     }
 }
